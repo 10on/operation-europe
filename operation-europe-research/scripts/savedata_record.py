@@ -23,9 +23,12 @@ EMPTY = 6  # header byte 0 of an unused slot
 # (DS offset of a pointer word, target array base, target record size), per 3597:04d2 / 16db:00b4
 def pointer_sites(slot):
     sites = []
-    for i in range(2):  # 65-byte records at DS:0x21A: 3 pointers when the type byte at +0x3F is > 7
-        if slot[0x21A + i * 0x41 + 0x3F - DS_BASE] > 7:
-            sites += [(0x21A + i * 0x41 + 0x17 + j * 4, 0x1A7C, 0x44) for j in range(3)]
+    for i in range(2):  # 65-byte side records at DS:0x21A: 3 city pointers, plus +0x3D when the type at +0x3F is <= 7
+        side = 0x21A + i * 0x41
+        kind = slot[side + 0x3F - DS_BASE]
+        if kind <= 7:   # jump table 16db:0122: kinds 1, 4, 5, 7 point to a division, 0, 2, 3, 6 to a city
+            sites.append((side + 0x3D, 0x14FC, 0x16) if kind in (1, 4, 5, 7) else (side + 0x3D, 0x1A7C, 0x44))
+        sites += [(side + 0x17 + j * 4, 0x1A7C, 0x44) for j in range(3)]
     sites += [(0x142 + i * 13, 0x1A7C, 0x44) for i in range(2)]
     sites += [(0x2052 + 2 * i, 0x1A7C, 0x44) for i in range(42)]
     sites += [(0x20A6 + 2 * i, 0x14FC, 0x16) for i in range(8)]

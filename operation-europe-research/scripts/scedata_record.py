@@ -17,7 +17,7 @@ RECORD_SIZE=8143
 HEADER_SIZE=TEXT_SIZE*TEXT_COUNT
 # Record arrays: name -> (offset in record, element size, count). The record is loaded at DS:0x42,
 # so DS = offset + 0x42; bases and strides come from the save pointer code (docs/SAVEDATA_FORMAT.md).
-ARRAYS=dict(sides=(0x1D8,65,2), officers=(0x25A,31,44), regiments=(0x7BA,13,256),
+ARRAYS=dict(sides=(0x1D8,65,2), officers=(0x25A,31,40), regiments=(0x7BA,13,256),
             divisions=(0x14BA,22,64), cities=(0x1A3A,68,21))
 
 @dataclass(frozen=True)

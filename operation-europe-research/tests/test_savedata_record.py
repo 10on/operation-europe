@@ -31,6 +31,18 @@ class SyntheticTests(unittest.TestCase):
         self.assertEqual(struct.unpack_from('<H', mem, 0x7FC - sr.DS_BASE)[0], 0x7FC + 26)
         self.assertEqual(struct.unpack_from('<H', mem, 0x7FC + 13 - sr.DS_BASE)[0], 0)
 
+    def test_side_pointers_depend_on_kind(self):
+        """Kursk save (hub #68): kind <= 7 adds the pointer at +0x3D; the three city pointers are always restored."""
+        for kind, base, size in ((3, 0x1A7C, 0x44), (4, 0x14FC, 0x16), (0xFF, None, None)):
+            slot = bytearray(sr.SLOT_SIZE)
+            slot[0x21A + 0x3F - sr.DS_BASE] = kind
+            for off in (0x17, 0x3D):
+                struct.pack_into('<H', slot, 0x21A + off - sr.DS_BASE, 1)
+            mem = sr.restore_pointers(bytes(slot))
+            get = lambda off: struct.unpack_from('<H', mem, 0x21A + off - sr.DS_BASE)[0]
+            self.assertEqual(get(0x17), 0x1A7C + 0x44)
+            self.assertEqual(get(0x3D), 1 if base is None else base + size)
+
     def test_edit_fixes_checksum_and_header(self):
         s = sr.Savedata.parse(synthetic()).with_bytes(0, {0x46: 12, 0x47: 6})
         self.assertTrue(s.checksum_ok(0))
