@@ -1,4 +1,4 @@
-"""Runs 3fe9:0588 of the game copy in Unicorn on random regiments and compares it with scripts/combat_model.py."""
+"""Runs 3fe9:0588 (automatic) and 3db6:0548 (tactical map) of the game copy in Unicorn on random regiments and compares it with scripts/combat_model.py."""
 import importlib.util
 import random
 import struct
@@ -21,9 +21,19 @@ cm, gr = load("combat_model"), load("game_rng")
 CASES = 3000
 
 
+def distance(x1, y1, x2, y2):
+    return max(abs(x1 - x2), abs(y1 - y2))          # 27c4:1424
+
+
 @unittest.skipUnless(EXE.exists(), "no game copy")
 class AgainstGameCode(unittest.TestCase):
     def test_losses(self):
+        self.compare(False)
+
+    def test_losses_tactical(self):
+        self.compare(True)
+
+    def compare(self, tactical):
         try:
             from unicorn import Uc, UC_ARCH_X86, UC_MODE_16
             from unicorn import x86_const as x
@@ -85,18 +95,34 @@ class AgainstGameCode(unittest.TestCase):
             mu.mem_write(D + 0x4B, bytes((diff,)))
             mu.mem_write(D + 0x3E57, bytes((terrain,)))
             mu.mem_write(D + gr.STATE_DS, struct.pack("<I", seed))
-            sp = 0xFE00
+            sp, fort = 0xFE00, False
+            if tactical:
+                # +7 of a regiment points to its hex record (x, y); the map DS:0xCF00 is 14 x 14, class table DS:0xB31A
+                ax_, ay = r.randrange(14), r.randrange(14)
+                near = [(i, j) for i in range(14) for j in range(14) if 1 <= distance(ax_, ay, i, j) <= max(a.rng, 1)]
+                tx, ty_ = r.choice(near)
+                fort = r.random() < .1
+                hexcode = r.randrange(0x21)
+                mu.mem_write(D + POS, bytes((ax_, ay))); mu.mem_write(D + POS + 16, bytes((tx, ty_)))
+                mu.mem_write(D + RT + 7, struct.pack("<H", POS + 16))
+                mu.mem_write(D + 0xCF00 + tx + 14 * ty_, bytes((hexcode | 0x40,)))
+                terrain = mu.mem_read(D + 0x3E56 + mu.mem_read(D + 0xB31A + hexcode, 1)[0], 1)[0]
+                mu.mem_write(D + 0x3DBE, bytes((tx, ty_, r.randrange(1, 9) if fort else 0)) + b"\xff" * 27)
             for reg_id, v in ((x.UC_X86_REG_DS, ds), (x.UC_X86_REG_SS, ds), (x.UC_X86_REG_ES, ds), (x.UC_X86_REG_SP, sp),
-                              (x.UC_X86_REG_AX, RT), (x.UC_X86_REG_DX, 0), (x.UC_X86_REG_BX, RA)):
+                              (x.UC_X86_REG_AX, RT), (x.UC_X86_REG_DX, 0xF100), (x.UC_X86_REG_BX, RA)):
                 mu.reg_write(reg_id, v)
             mu.mem_write(D + sp, struct.pack("<HH", stop, 0))
-            cs = base + 0x2FE9
+            cs, ip = (base + 0x2DB6, 0x548) if tactical else (base + 0x2FE9, 0x588)
             mu.reg_write(x.UC_X86_REG_CS, cs)
-            mu.emu_start(cs * 16 + 0x588, stop, count=200000)
+            mu.emu_start(cs * 16 + ip, stop, count=200000)
             got = mu.reg_read(x.UC_X86_REG_AX)
             state = struct.unpack("<I", mu.mem_read(D + gr.STATE_DS, 4))[0]
             g = gr.GameRng(seed)
-            want = cm.losses(t, a, g, weather, terrain, hour, diff)
+            if tactical:
+                want = cm.losses_tactical(t, a, g, weather, terrain, hour, diff, distance(ax_, ay, tx, ty_), fort)
+                self.assertEqual(struct.unpack("<H", mu.mem_read(D + 0xF100, 2))[0], int(fort))
+            else:
+                want = cm.losses(t, a, g, weather, terrain, hour, diff)
             self.assertEqual((got, state), (want, g.state), (case, t, a, weather, terrain, hour, diff))
             nonzero += got > 0
         self.assertGreater(nonzero, CASES // 5)

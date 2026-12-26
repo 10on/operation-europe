@@ -7,6 +7,9 @@ stop at the return address, dump DGROUP again (hub #89, #87).
   working directory (private/battle-<name>), so private/game-dos-working is not touched.
 - Output in artifacts/experiments/<ID>/: <name>-entry.bin (linear 0..0x9FFFF at the entry, after the state is written),
   <name>-exit.bin (DGROUP, 64 KB), <name>.json (registers, states). The EXE runs only inside DOSBox-X.
+- --tactical: the same battle on the tactical map, both sides led by the computer (DS:0x2FA0 = 1, 0x2FA8 = 0 0 set after
+  the preparation 43ad:0766). Every shot is stopped before and after 3db6:0548; <name>-shots.zip holds DGROUP before each
+  shot, <name>.json the results. Check: scripts/battle_replay.py --tactical.
 """
 import argparse
 import hashlib
@@ -18,6 +21,7 @@ import socket
 import subprocess
 import threading
 import time
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,6 +74,10 @@ def main():
     ap.add_argument("--state", help="generator state, hex; omit to keep the game's own")
     ap.add_argument("--command", nargs=2, type=int, help="DS:0x2FA8/0x2FAA: 1 if the Army Commander leads side 0 / side 1; "
                     "the game draws it before the battle (43ad:0434)")
+    ap.add_argument("--tactical", action="store_true", help="tactical map, computer against computer, stop at every shot")
+    ap.add_argument("--shots", type=int, help="with --tactical: stop after this many shots")
+    ap.add_argument("--poke", nargs="*", default=[], metavar="OFF=HEX", help="with --tactical: DGROUP bytes set before the map is "
+                    "prepared, e.g. 47=0C (hour) 48=03 (weather) 4B=02 (difficulty)")
     ap.add_argument("--port", type=int, default=58994)
     ap.add_argument("--keys", default=KEYS)
     ap.add_argument("--wait", type=int, default=10)
@@ -138,6 +146,50 @@ def main():
                     return
             raise TimeoutError(f"{what} not reached; last {r['CS'] - base + 0x1000:04x}:{r['IP']:04x}")
 
+        def run_any(points):
+            """Run until one of the breakpoints (set before) is reached; points: name -> (segment, offset)."""
+            call("EXEC RUN")
+            end = time.monotonic() + a.seconds
+            while time.monotonic() < end:
+                time.sleep(0.03)
+                r = regs(["CS", "IP", "AX", "BX"])
+                for name, at in points.items():
+                    if (r["CS"], r["IP"]) == at:
+                        return name, r
+            raise TimeoutError(f"no breakpoint; last {r['CS'] - base + 0x1000:04x}:{r['IP']:04x}")
+
+        def tactical():
+            run_to(base + 0x977, 0x41F, "battle preparation")
+            call(f"EXEC SM {ds:04X}:2FA0 01 00"); call(f"EXEC SM {ds:04X}:2FA8 00 00 00 00")
+            if a.state:
+                call(f"EXEC SM {ds:04X}:{STATE:04X} " + " ".join(f"{b:02X}" for b in int(a.state, 16).to_bytes(4, "little")))
+            for p in a.poke:
+                off, data = p.split("=")
+                call(f"EXEC SM {ds:04X}:{int(off, 16):04X} " + " ".join(f"{b:02X}" for b in bytes.fromhex(data)))
+            result["poke"] = a.poke
+            points = dict(start=(base + 0x2673, 0x15E4), shot=(base + 0x2DB6, 0xD12), done=(base + 0x2DB6, 0xD16), end=(base + 0x977, 0x433))
+            for seg, off in points.values():
+                call(f"EXEC BP {seg:04X}:{off:04X}")
+            grab = lambda: dump(ds, 0, 0x8000) + dump(ds, 0x8000, 0x8000)
+            shots = result["shots"] = []
+            result["load_base"] = base
+            with zipfile.ZipFile(out / f"{a.name}-shots.zip", "w", zipfile.ZIP_DEFLATED) as z:
+                while True:
+                    name, r = run_any(points)
+                    if name == "shot":
+                        z.writestr(f"{len(shots):04d}", grab())
+                        shots.append(dict(target=r["AX"], attacker=r["BX"]))
+                    elif name == "done":
+                        shots[-1].update(losses=r["AX"], state=dump(ds, STATE, 4)[::-1].hex())
+                        if a.shots and len(shots) >= a.shots:
+                            result["stopped_after"] = a.shots
+                            return
+                    else:
+                        z.writestr(name, grab())
+                        if name == "end":
+                            result["finished"] = True
+                            return
+
         connect()
         for _ in range(8):                                     # the link is re-opened when DEBUGBOX MAIN starts
             time.sleep(3)
@@ -159,6 +211,8 @@ def main():
                         result["frames_error"] = str(e)
                     time.sleep(a.pause)
             threading.Thread(target=frames, daemon=True).start()
+        if a.tactical:
+            return tactical()
         run_to(base + SEG, OFF, "battle entry")
         r = regs()
         if r["DS"] != ds:
@@ -193,7 +247,7 @@ def main():
         shutil.rmtree(game)                                    # our own copy, made above
         cfg.unlink(missing_ok=True)
         (out / f"{a.name}.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
-    print(json.dumps(result))
+        print(json.dumps({k: len(v) if k == "shots" else v for k, v in result.items()}))
 
 
 if __name__ == "__main__":

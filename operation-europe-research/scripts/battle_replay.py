@@ -2,10 +2,12 @@
 1) the end of the battle with the DOSBox-X run (regiments DS:0x7FC, generator state DS:0xC6F4);
 2) every shot 3fe9:0588 inside it with scripts/combat_model.py (losses and generator state).
 
-  python scripts/battle_replay.py artifacts/experiments/ID NAME [NAME ...]"""
+  python scripts/battle_replay.py artifacts/experiments/ID NAME [NAME ...]
+  python scripts/battle_replay.py --tactical artifacts/experiments/ID NAME [NAME ...]   (every shot 3db6:0548)"""
 import json
 import struct
 import sys
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -17,21 +19,9 @@ from unicorn import x86_const as x
 REG = 0x7FC, 256 * 13
 
 
-def replay(folder, name):
-    info = json.loads((folder / f"{name}.json").read_text())
-    mem = (folder / f"{name}-entry.bin").read_bytes()
-    end = (folder / f"{name}-exit.bin").read_bytes()
-    r, base, ret = info["registers"], info["load_base"], info["return_to"]
-    D = r["DS"] * 16
-    mu = Uc(UC_ARCH_X86, UC_MODE_16)
-    mu.mem_map(0, 0x110000)
-    mu.mem_write(0, mem)
-    for k, v in r.items():
-        mu.reg_write(getattr(x, f"UC_X86_REG_{k}"), v)
-    b = lambda off, n=1: bytes(mu.mem_read(D + off, n))
+def reader(b):
+    """Regiment by address -> combat_model.Regiment; b(offset, n) reads DGROUP."""
     w = lambda off: struct.unpack("<H", b(off, 2))[0]
-    state = lambda: struct.unpack("<I", b(gr.STATE_DS, 4))[0]
-    shots, open_shots, ints, sites, sequence = [], [], [], {}, []
 
     def officer(rec):
         return cm.Officer(rec[0x13], rec[0x15], rec[0x18], rec[0x19], rec[0x1A], rec[0x1B])
@@ -65,7 +55,58 @@ def replay(folder, name):
         man, army = commander(division_of(ptr), side)
         return cm.Regiment(t[4], t[5], t[6], t[7], t[11], t[12], struct.unpack_from("<H", rec, 3)[0], rec[9], rec[10], rec[11],
                            bool(rec[12] & 1), officer(man), army[0x13], w(0x5E + 2 * side) != 0)
+    return regiment
 
+
+def tactical(folder, name):
+    """Every shot of a captured tactical battle (battle_capture.py --tactical) against combat_model.losses_tactical."""
+    info = json.loads((folder / f"{name}.json").read_text())
+    shots, seen = [], []
+    with zipfile.ZipFile(folder / f"{name}-shots.zip") as z:
+        for i, s in enumerate(info["shots"]):
+            mem = z.read(f"{i:04d}")
+            b = lambda off, n=1: mem[off:off + n]
+            if "losses" not in s:
+                continue
+            regiment, hexrec = reader(b), lambda p: struct.unpack_from("<H", mem, p + 7)[0]
+            a = regiment(s["attacker"])
+            ax, ay = mem[hexrec(s["attacker"])], mem[hexrec(s["attacker"]) + 1]
+            at = hexrec(s["target"]) if s["target"] else hexrec(s["attacker"]) + 5
+            tx, ty = mem[at], mem[at + 1]
+            fort = any(mem[p] == tx and mem[p + 1] == ty and mem[p + 2] for p in range(0x3DBE, 0x3DBE + 30, 3) if mem[p] != 0xFF)
+            terrain = mem[0x3E56 + mem[0xB31A + (mem[0xCF00 + tx + 14 * ty] & 0x3F)]]
+            distance = max(abs(ax - tx), abs(ay - ty))
+            g = gr.GameRng(struct.unpack_from("<I", mem, gr.STATE_DS)[0])
+            t = regiment(s["target"]) if s["target"] else None
+            n = cm.losses_tactical(t, a, g, mem[0x48], terrain, mem[0x47], mem[0x4B], distance, fort)
+            row = dict(shot=i, round=mem[0x3D9E], cats=(a.cat, t.cat if t else None), distance=distance, terrain=terrain, fort=fort,
+                       model=n, game=s["losses"], equal=(n, f"{g.state:08x}") == (s["losses"], s["state"]))
+            shots.append(row)
+            seen.append((mem[0x48], mem[0x47], mem[0x4B]))
+    count = lambda k: {str(v): sum(q[k] == v for q in shots) for v in sorted({q[k] for q in shots}, key=str)}
+    return dict(name=name, finished=info.get("finished", False), shots=len(shots), shots_equal=sum(q["equal"] for q in shots),
+                hits=sum(q["game"] > 0 for q in shots), rounds=max((q["round"] for q in shots), default=0) + 1, distance=count("distance"),
+                terrain=count("terrain"), fort=count("fort"), cats=count("cats"), weather_hour_difficulty=sorted(set(seen)),
+                bad=[q for q in shots if not q["equal"]][:5])
+
+
+def replay(folder, name):
+    info = json.loads((folder / f"{name}.json").read_text())
+    mem = (folder / f"{name}-entry.bin").read_bytes()
+    end = (folder / f"{name}-exit.bin").read_bytes()
+    r, base, ret = info["registers"], info["load_base"], info["return_to"]
+    D = r["DS"] * 16
+    mu = Uc(UC_ARCH_X86, UC_MODE_16)
+    mu.mem_map(0, 0x110000)
+    mu.mem_write(0, mem)
+    for k, v in r.items():
+        mu.reg_write(getattr(x, f"UC_X86_REG_{k}"), v)
+    b = lambda off, n=1: bytes(mu.mem_read(D + off, n))
+    w = lambda off: struct.unpack("<H", b(off, 2))[0]
+    state = lambda: struct.unpack("<I", b(gr.STATE_DS, 4))[0]
+    shots, open_shots, ints, sites, sequence = [], [], [], {}, []
+
+    regiment = reader(b)
     entry = (base + 0x2FE9) * 16 + 0x588
 
     draw = (base + 0x9F6) * 16 + 0xD4                  # random(AX), Ghidra 19f6:00d4
@@ -125,8 +166,10 @@ def replay(folder, name):
 
 
 if __name__ == "__main__":
-    folder = Path(sys.argv[1])
-    res = [replay(folder, n) for n in sys.argv[2:]]
-    (folder / "replay.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    args = [v for v in sys.argv[1:] if v != "--tactical"]
+    one, file = (tactical, "tactical.json") if "--tactical" in sys.argv else (replay, "replay.json")
+    folder = Path(args[0])
+    res = [one(folder, n) for n in args[1:]]
+    (folder / file).write_text(json.dumps(res, indent=1), encoding="utf-8")
     for q in res:
         print(json.dumps({k: v for k, v in q.items() if k != "strengths"}))
