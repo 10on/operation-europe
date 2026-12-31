@@ -1,0 +1,44 @@
+[
+ {
+  "id": 1,
+  "title": "Invasion of France",
+  "start": "1940-05-10",
+  "lastDay": "1940-06-22",
+  "file": "campaign-1.json"
+ },
+ {
+  "id": 2,
+  "title": "North Africa (Gazala)",
+  "start": "1942-05-26",
+  "lastDay": "1942-07-05",
+  "file": "campaign-2.json"
+ },
+ {
+  "id": 3,
+  "title": "Kursk",
+  "start": "1943-07-05",
+  "lastDay": "1943-09-05",
+  "file": "campaign-3.json"
+ },
+ {
+  "id": 4,
+  "title": "Normandy",
+  "start": "1944-06-06",
+  "lastDay": "1944-08-19",
+  "file": "campaign-4.json"
+ },
+ {
+  "id": 5,
+  "title": "Ardennes",
+  "start": "1944-12-16",
+  "lastDay": "1945-01-21",
+  "file": "campaign-5.json"
+ },
+ {
+  "id": 6,
+  "title": "Berlin",
+  "start": "1945-04-16",
+  "lastDay": "1945-05-16",
+  "file": "campaign-6.json"
+ }
+]

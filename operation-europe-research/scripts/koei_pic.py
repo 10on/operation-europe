@@ -117,6 +117,42 @@ class SectorFile:
         return bytes(out)
 
 
+def pixels(pic: Picture):
+    """Rows of colour numbers 0..15. A cell is 4 pixels as a word: nibble n = plane n, the left pixel in the high bit (1000:33e2..346a)."""
+    data, pos = pic.stream, 0
+    across = (pic.width + 3) >> 2
+    rows = []
+    for _ in range(pic.height):
+        row = []
+        rows.append(row)
+        while len(row) < across:
+            b = data[pos]
+            pos += 1
+            if b & 0x80:                                       # copy, cell by cell: the source may overlap the target
+                back = ((b >> 4) & 3) + 1
+                for _ in range((b & 15) + 1):
+                    row.append(rows[-1 - back][len(row)] if b & 0x40 else row[-back])
+                continue
+            count = (b & 7) + 1
+            kind = b & 0x78
+            if pic.table is None:                              # 1000:3320
+                count, word = ((b >> 4) & 7) + 1, (b & 15) << 8 | data[pos]
+                pos += 1
+            elif kind == 0:                                    # 1000:334e
+                word = 0
+            elif kind & 0x40:
+                word = pic.table[(b >> 3) & 7]
+            elif kind == 0x38:
+                word = data[pos] << 8 | data[pos + 1]
+                pos += 2
+            else:                                              # two planes, table 1000:3342
+                low, high = {0x08: (0, 1), 0x10: (0, 2), 0x18: (0, 3), 0x20: (1, 2), 0x28: (1, 3), 0x30: (2, 3)}[kind]
+                word = (data[pos] & 15) << 4 * low | (data[pos] >> 4) << 4 * high
+                pos += 1
+            row += [word] * count
+    return [bytes(sum((w >> (4 * p + 3 - x) & 1) << p for p in range(4)) for w in row for x in range(4))[:pic.width] for row in rows]
+
+
 def verify(game: Path, out: Path):
     result = {}
     for name, table in FILES.items():

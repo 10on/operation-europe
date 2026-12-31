@@ -1,0 +1,3 @@
+{"campaign":6,"human":["Axis"],"seed":4,"steps":[
+{"hour":293,"orders":[{"do":"ask supplies","city":0}]}
+]}

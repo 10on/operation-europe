@@ -38,14 +38,14 @@ def reader(b):
         return None
 
     def commander(div, side):                          # rule of 3808:0064 (battle only)
-        """DS:0x2FA8[side] != 0: Army Commander; list 0xE946: post 2; otherwise the leader of the division group."""
+        """DS:0x2FA8[side] != 0: Army Commander; the city garrison 0xE946: the same; otherwise the leader of the division group."""
         men = [b(0x29C + 31 * i, 31) for i in range(side * 20, side * 20 + 20)]
         men = [m for m in men if m[0x12] != 0xFF]
         post = lambda n: next(m for m in men if m[0x1E] & 7 == n)
         if w(0x2FA8 + 2 * side):
             return post(1), post(1)
         if div == 0xE946:
-            return post(2), post(1)
+            return post(1), post(1)
         return next(m for m in men if m[0x1C] & 4 and m[0x1C] & 3 == (div - 0x14FC) // 22 // 8 % 4), post(1)
 
     def regiment(ptr):

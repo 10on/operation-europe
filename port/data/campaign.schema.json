@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Campaign of the browser port, format 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "id", "title", "start", "lastDay", "map", "nations", "attacker", "availability", "sides", "weather", "cities", "divisions", "officers", "events", "victory"],
+  "properties": {
+    "format": { "const": 1 },
+    "id": { "type": "integer", "minimum": 1, "maximum": 6 },
+    "title": { "type": "string", "minLength": 1 },
+    "start": { "$ref": "#/$defs/date" },
+    "lastDay": { "$ref": "#/$defs/date" },
+    "map": {
+      "type": "object", "additionalProperties": false,
+      "required": ["width", "height", "scale", "firstMoveCost", "rows", "mines"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "scale": { "type": "integer", "minimum": 1 },
+        "firstMoveCost": { "$ref": "#/$defs/moveCost" },
+        "rows": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[0-9a]+$" } },
+        "mines": {
+          "type": "object", "additionalProperties": false, "required": ["Axis", "Allies"],
+          "properties": { "Axis": { "$ref": "#/$defs/cells" }, "Allies": { "$ref": "#/$defs/cells" } }
+        }
+      }
+    },
+    "nations": {
+      "type": "object", "additionalProperties": false, "required": ["Axis", "Allies"],
+      "properties": { "Axis": { "$ref": "#/$defs/nations" }, "Allies": { "$ref": "#/$defs/nations" } }
+    },
+    "attacker": { "$ref": "#/$defs/side" },
+    "availability": { "type": "array", "minItems": 158, "maxItems": 158, "items": { "type": "integer", "minimum": 0, "maximum": 100 } },
+    "sides": {
+      "type": "object", "additionalProperties": false, "required": ["Axis", "Allies"],
+      "properties": { "Axis": { "$ref": "#/$defs/sideData" }, "Allies": { "$ref": "#/$defs/sideData" } }
+    },
+    "weather": {
+      "type": "object", "additionalProperties": false, "required": ["start", "nextPercent"],
+      "properties": { "start": { "type": "string" }, "nextPercent": { "type": "object" } }
+    },
+    "cities": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/city" } },
+    "divisions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/division" } },
+    "officers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/officer" } },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/event" } },
+    "victory": {
+      "type": "object", "additionalProperties": false, "required": ["places", "time"],
+      "properties": {
+        "places": {
+          "type": "object", "additionalProperties": false, "required": ["winner", "anyOf"],
+          "properties": {
+            "winner": { "$ref": "#/$defs/side" },
+            "anyOf": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/cityList" } },
+            "threeOf": { "$ref": "#/$defs/cityList" }
+          }
+        },
+        "time": { "type": "object", "additionalProperties": false, "required": ["winner"], "properties": { "winner": { "$ref": "#/$defs/side" } } }
+      }
+    }
+  },
+  "$defs": {
+    "cells": { "type": "array", "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0 } } },
+    "date": { "type": "string", "pattern": "^19[34][0-9]-[01][0-9]-[0-3][0-9]$" },
+    "side": { "enum": ["Axis", "Allies"] },
+    "moveCost": {
+      "type": "array", "minItems": 11, "maxItems": 11,
+      "items": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "type": "integer", "minimum": 0, "maximum": 255 } }
+    },
+    "nations": { "type": "array", "minItems": 1, "items": { "enum": ["GER", "ITY", "USA", "ENG", "FRN", "RUS"] } },
+    "count": { "type": "integer", "minimum": 0 },
+    "cityList": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/count" } },
+    "stock": {
+      "type": "object", "additionalProperties": false, "required": ["fuel", "ammunition", "food"],
+      "properties": { "fuel": { "$ref": "#/$defs/count" }, "ammunition": { "$ref": "#/$defs/count" }, "food": { "$ref": "#/$defs/count" } }
+    },
+    "sideData": {
+      "type": "object", "additionalProperties": false,
+      "required": ["store", "dailyIncomeDiv10", "air", "paratroops", "edges", "headquartersAllows", "headquartersGenerosity"],
+      "properties": {
+        "store": { "$ref": "#/$defs/stock" },
+        "dailyIncomeDiv10": { "$ref": "#/$defs/stock" },
+        "air": {
+          "type": "object", "additionalProperties": false, "required": ["combat", "transport", "percent"],
+          "properties": { "combat": { "$ref": "#/$defs/count" }, "transport": { "$ref": "#/$defs/count" }, "percent": { "$ref": "#/$defs/count" } }
+        },
+        "paratroops": { "$ref": "#/$defs/count" },
+        "edges": { "type": "array", "items": { "enum": ["south-west", "south", "south-east", "west", "east", "north-west", "north", "north-east"] } },
+        "headquartersAllows": { "type": "object" },
+        "headquartersGenerosity": { "type": "object" }
+      }
+    },
+    "city": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "x", "y", "owner", "size", "stock", "endurance", "garrison"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "x": { "$ref": "#/$defs/count" }, "y": { "$ref": "#/$defs/count" },
+        "owner": { "$ref": "#/$defs/side" },
+        "size": { "$ref": "#/$defs/count" },
+        "stock": { "$ref": "#/$defs/stock" },
+        "endurance": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/count" } },
+        "garrison": { "type": "array", "items": { "$ref": "#/$defs/unit" } }
+      }
+    },
+    "unit": {
+      "type": "object", "additionalProperties": false, "required": ["type", "name", "arm", "number"],
+      "properties": {
+        "type": { "$ref": "#/$defs/count" }, "name": { "type": "string" }, "arm": { "type": "string" }, "number": { "$ref": "#/$defs/count" },
+        "morale": { "$ref": "#/$defs/count" }, "experience": { "$ref": "#/$defs/count" }, "fatigue": { "$ref": "#/$defs/count" }
+      }
+    },
+    "division": {
+      "type": "object", "additionalProperties": false,
+      "required": ["side", "army", "number", "headquarters", "arrivesLater", "stock", "battalions"],
+      "properties": {
+        "side": { "$ref": "#/$defs/side" }, "army": { "$ref": "#/$defs/count" }, "number": { "$ref": "#/$defs/count" },
+        "headquarters": { "type": "boolean" }, "arrivesLater": { "type": "boolean" },
+        "stock": { "$ref": "#/$defs/stock" },
+        "x": { "$ref": "#/$defs/count" }, "y": { "$ref": "#/$defs/count" },
+        "battalions": { "type": "array", "items": { "$ref": "#/$defs/unit" } }
+      }
+    },
+    "officer": {
+      "type": "object", "additionalProperties": false,
+      "required": ["side", "name", "leader", "charm", "bravery", "health", "inf", "arty", "tanks", "raw"],
+      "properties": {
+        "side": { "$ref": "#/$defs/side" }, "name": { "type": "string", "minLength": 1 },
+        "leader": { "$ref": "#/$defs/count" }, "charm": { "$ref": "#/$defs/count" }, "bravery": { "$ref": "#/$defs/count" }, "health": { "$ref": "#/$defs/count" },
+        "inf": { "$ref": "#/$defs/count" }, "arty": { "$ref": "#/$defs/count" }, "tanks": { "$ref": "#/$defs/count" },
+        "raw": { "type": "object" }
+      }
+    },
+    "event": {
+      "type": "object", "additionalProperties": false, "required": ["date", "effects"],
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["kind", "side"],
+            "properties": {
+              "kind": { "enum": ["requests", "morale", "reinforcements", "aircraft"] },
+              "side": { "$ref": "#/$defs/side" },
+              "allow": { "type": "boolean" },
+              "what": { "type": "array", "minItems": 1, "items": { "enum": ["supplies", "battalion", "regiment"] } },
+              "sign": { "enum": [1, -1] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

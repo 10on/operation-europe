@@ -40,7 +40,7 @@ class Record:
     def city(self, i):
         r=self.array('cities')[i]
         w=lambda o: int.from_bytes(r[o:o+2],'little')
-        return dict(name=r[:20].split(b'\0')[0], fuel=w(23), ammo=w(25), food=w(27), endurance=(r[35],r[36]))
+        return dict(name=r[:20].split(b'\0')[0], ammo=w(23), fuel=w(25), food=w(27), endurance=(r[35],r[36]))
     def division(self, i):
         r=self.array('divisions')[i]
         first=int.from_bytes(r[0:2],'little')

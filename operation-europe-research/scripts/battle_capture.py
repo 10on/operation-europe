@@ -13,12 +13,14 @@ stop at the return address, dump DGROUP again (hub #89, #87).
 """
 import argparse
 import hashlib
+import importlib
 import importlib.util
 import json
 import os
 import shutil
 import socket
 import subprocess
+import sys
 import threading
 import time
 import zipfile
@@ -26,6 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIVATE = ROOT / "private"
+sys.path.insert(0, str(ROOT / "scripts"))
 EXE_SHA = "0b33be2fd37b965e5b92d1881f34226c1608eff6d0358787a7cb5049f218e9df"
 spec = importlib.util.spec_from_file_location("native_probe", ROOT / "artifacts/experiments/TASK-008/probe_debugger.py")
 native = importlib.util.module_from_spec(spec)
@@ -42,6 +45,7 @@ def window_image(pid):
     from ctypes import wintypes as w
     from PIL import Image
     u, g = ctypes.windll.user32, ctypes.windll.gdi32
+    u.SetProcessDPIAware()                                     # else a scaled desktop gives a cropped picture
     for f, res, args in ((u.GetWindowDC, w.HDC, [w.HWND]), (g.CreateCompatibleDC, w.HDC, [w.HDC]), (g.SelectObject, w.HGDIOBJ, [w.HDC, w.HGDIOBJ]),
                          (g.CreateCompatibleBitmap, w.HBITMAP, [w.HDC, ctypes.c_int, ctypes.c_int]), (g.DeleteObject, w.BOOL, [w.HGDIOBJ]),
                          (g.GetBitmapBits, w.LONG, [w.HBITMAP, w.LONG, ctypes.c_void_p]), (g.DeleteDC, w.BOOL, [w.HDC]),
@@ -66,6 +70,29 @@ def window_image(pid):
     return Image.frombuffer("RGB", (cx, cy), buf, "raw", "BGRX", 0, 1)
 
 
+def plan(rnd, g):
+    """Random allotment for the open Organize screen: moves (slot, index of the kind, number); [] = nothing chosen (cancel)."""
+    w = lambda x: int.from_bytes(g[x:x + 2], "little")
+    n1, slots, kinds = g[0xCA88], g[0x983C] - 1, g[0x97BE] - 1
+    garrison = w(0xCBBE) != 0
+    top = [w(0x3130 + 2 * g[0x3336 + 13 * g[0xCAE0 + k]]) for k in range(kinds)]
+    for _ in range(5000):
+        free, moves = (list(range(n1)), list(range(n1, slots))), []
+        try:
+            for k in range(kinds):
+                n = w(0xCA8A + 2 * k)
+                mine = rnd.choice((0, n, rnd.randrange(n + 1)))
+                for part, limit, left in ((0, top[k], mine), (1, top[k] * (3 if garrison else 1), n - mine)):
+                    while left:
+                        c = min(left, limit)
+                        moves.append((free[part].pop(rnd.randrange(len(free[part]))), k, c)); left -= c
+        except ValueError:                                     # no free slot
+            continue
+        if any(s < n1 for s, *_ in moves) and (garrison or any(s >= n1 for s, *_ in moves)):
+            return moves
+    return []
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--save", type=Path, required=True)
@@ -78,6 +105,14 @@ def main():
     ap.add_argument("--shots", type=int, help="with --tactical: stop after this many shots")
     ap.add_argument("--poke", nargs="*", default=[], metavar="OFF=HEX", help="with --tactical: DGROUP bytes set before the map is "
                     "prepared, e.g. 47=0C (hour) 48=03 (weather) 4B=02 (difficulty)")
+    ap.add_argument("--series", help="FUNCTION:CAMPAIGN of battle_cases.py: many battles in one session, <name>-series.zip")
+    ap.add_argument("--watch", nargs="*", metavar="NAME=SEG:OFF[:LIMIT]", help="computer against computer from the save: DGROUP before "
+                    "and after every call of these functions (Ghidra addresses), <name>-watch.zip")
+    ap.add_argument("--organize", type=int, help="with --watch and no hooks: this many reorganizations; the menu Organize (30b3:1f4e) is "
+                    "entered instead of the computer's turn, its menus and questions are answered at random by the debugger")
+    ap.add_argument("--invoke", help="MODULE:FUNCTION:CAMPAIGN: functions of the game called on prepared states between two turns "
+                    "(1977:04b0); <name>-invoke.zip holds DGROUP before and after, <name>-<case>.png the final screens")
+    ap.add_argument("--thin", type=int, help="with --watch: ammo, fuel and food of every division divided by this number at the start")
     ap.add_argument("--port", type=int, default=58994)
     ap.add_argument("--keys", default=KEYS)
     ap.add_argument("--wait", type=int, default=10)
@@ -105,7 +140,7 @@ def main():
         si.wShowWindow = 4                                     # visible, not activated: a minimized window breaks AUTOTYPE
         proc = subprocess.Popen([r"C:\DOSBox-X\dosbox-x.exe", "-conf", cfg.name, "-fastlaunch", "-nopromptfolder"], cwd=PRIVATE,
                                 startupinfo=si, creationflags=subprocess.CREATE_NEW_CONSOLE)
-        timer = threading.Timer(a.seconds + 120, proc.terminate); timer.daemon = True; timer.start()
+        timer = threading.Timer(a.seconds + (900 if a.tactical and a.series else 120), proc.terminate); timer.daemon = True; timer.start()
 
         def connect():
             conn, peer = server.accept()
@@ -146,10 +181,10 @@ def main():
                     return
             raise TimeoutError(f"{what} not reached; last {r['CS'] - base + 0x1000:04x}:{r['IP']:04x}")
 
-        def run_any(points):
+        def run_any(points, wait=None):
             """Run until one of the breakpoints (set before) is reached; points: name -> (segment, offset)."""
             call("EXEC RUN")
-            end = time.monotonic() + a.seconds
+            end = time.monotonic() + (wait or a.seconds)
             while time.monotonic() < end:
                 time.sleep(0.03)
                 r = regs(["CS", "IP", "AX", "BX"])
@@ -162,10 +197,10 @@ def main():
             run_to(base + 0x977, 0x41F, "battle preparation")
             call(f"EXEC SM {ds:04X}:2FA0 01 00"); call(f"EXEC SM {ds:04X}:2FA8 00 00 00 00")
             if a.state:
-                call(f"EXEC SM {ds:04X}:{STATE:04X} " + " ".join(f"{b:02X}" for b in int(a.state, 16).to_bytes(4, "little")))
+                call(f"EXEC SM {ds:04X}:{STATE:04X} " + " ".join(f"{b:03X}" for b in int(a.state, 16).to_bytes(4, "little")))
             for p in a.poke:
                 off, data = p.split("=")
-                call(f"EXEC SM {ds:04X}:{int(off, 16):04X} " + " ".join(f"{b:02X}" for b in bytes.fromhex(data)))
+                call(f"EXEC SM {ds:04X}:{int(off, 16):04X} " + " ".join(f"{b:03X}" for b in bytes.fromhex(data)))
             result["poke"] = a.poke
             points = dict(start=(base + 0x2673, 0x15E4), shot=(base + 0x2DB6, 0xD12), done=(base + 0x2DB6, 0xD16), end=(base + 0x977, 0x433))
             for seg, off in points.values():
@@ -190,6 +225,333 @@ def main():
                             result["finished"] = True
                             return
 
+        def series():
+            """Every case: DGROUP restored and changed by memory writes, then the game's own code runs from 1977:041a (preparation)
+            and 1977:042e (automatic battle); DGROUP is saved before the battle and after it."""
+            import battle_cases
+            name, campaign = a.series.split(":")
+            code = base + 0x977                                # bytes for SM have three digits: AC and other names of flags are not read as numbers
+            grab = lambda: dump(ds, 0, 0x8000) + dump(ds, 0x8000, 0x8000)
+
+            def write(now, want):
+                i = 0
+                while i < len(want):
+                    if now[i] != want[i]:
+                        call(f"EXEC SM {ds:04X}:{i:04X} " + " ".join(f"{b:03X}" for b in want[i:i + 16]))
+                        i += 16
+                    else:
+                        i += 1
+            run_to(code, 0x40E, "strategy loop")
+            now = snapshot = grab()
+            call(f"EXEC BPDEL *")
+            points = dict(entry=(code, 0x42E), tactical=(code, 0x426), end=(code, 0x433))
+            for seg, off in points.values():
+                call(f"EXEC BP {seg:04X}:{off:04X}")
+            result["load_base"], done = base, result.setdefault("cases", {})
+            sp = regs()["SP"]
+            with zipfile.ZipFile(out / f"{a.name}-series.zip", "w", zipfile.ZIP_DEFLATED) as z:
+                for case, (image, after) in getattr(battle_cases, name)(snapshot, int(campaign)).items():
+                    write(now[:sp - 0x800], image[:sp - 0x800])
+                    call("EXEC SR IP 41A")
+                    where, _ = run_any(points)
+                    if where != "entry":
+                        raise RuntimeError(f"{case}: stopped at {where}")
+                    for off, data in after.items():
+                        call(f"EXEC SM {ds:04X}:{off:04X} " + " ".join(f"{b:03X}" for b in data))
+                    z.writestr(f"{case}/entry", grab())
+                    began = time.monotonic()
+                    if run_any(points)[0] != "end":
+                        raise RuntimeError(f"{case}: battle did not return")
+                    now = grab()
+                    z.writestr(f"{case}/exit", now)
+                    done[case] = round(time.monotonic() - began, 1)
+            result["finished"] = True
+
+        def tactical_series():
+            """The same on the tactical map, the computer leads both sides: DGROUP before the deployment (3af1:0fa0), at the orders of every
+            round (3c49:15de) and after the battle; of every shot (3db6:0d12) the regiments and the state of the generator."""
+            import battle_cases
+            name, campaign = a.series.split(":")
+            code = base + 0x977
+            grab = lambda: dump(ds, 0, 0x8000) + dump(ds, 0x8000, 0x8000)
+            poke = lambda off, data: call(f"EXEC SM {ds:04X}:{off:04X} " + " ".join(f"{b:03X}" for b in data))
+            run_to(code, 0x40E, "strategy loop")
+            now = snapshot = grab()
+            call("EXEC BPDEL *")
+            points = dict(ready=(code, 0x41F), deploy=(base + 0x2AF1, 0xFA0), orders=(base + 0x2C49, 0x15DE), shot=(base + 0x2DB6, 0xD12), end=(code, 0x433))
+            for seg, off in points.values():
+                call(f"EXEC BP {seg:04X}:{off:04X}")
+            result["load_base"], done = base, result.setdefault("cases", {})
+            sp = regs()["SP"]
+            with zipfile.ZipFile(out / f"{a.name}-series.zip", "w", zipfile.ZIP_DEFLATED) as z:
+                for case, (image, after) in getattr(battle_cases, name)(snapshot, int(campaign)).items():
+                    want = image[:sp - 0x800]
+                    for i in range(0, len(want), 16):
+                        if now[i:i + 16] != want[i:i + 16]:
+                            poke(i, want[i:i + 16])
+                    call("EXEC SR IP 41A")
+                    if run_any(points)[0] != "ready":
+                        raise RuntimeError(f"{case}: no preparation")
+                    for off, data in {**after, 0x4A: bytes(1), 0x5A: bytes(8), 0x2FA0: b"\1\0", 0x2FA8: bytes(4)}.items():
+                        poke(off, data)
+                    began, shots, rounds = time.monotonic(), [], 0
+                    while True:
+                        try:
+                            where, r = run_any(points, 25)
+                        except TimeoutError:                   # where the game waits: far return addresses on its stack
+                            r = regs()
+                            st = dump(r["SS"], r["SP"], 0x200)
+                            word = lambda k: int.from_bytes(st[k:k + 2], "little")
+                            result.update(case=case, shots=shots, registers=r, stack=[f"{word(k + 2) - base + 0x1000:04x}:{word(k):04x}" for k in range(0, 0x1FC, 2)
+                                                                                     if base <= word(k + 2) < base + 0x4000])
+                            z.writestr("stuck", grab())
+                            raise
+                        print(round(time.monotonic() - began, 1), case, where, len(shots), rounds, file=sys.stderr, flush=True)
+                        if where == "shot":
+                            shots.append((r["BX"], r["AX"], dump(ds, STATE, 4)[::-1].hex()))
+                        elif where == "deploy":
+                            z.writestr(f"{case}/deploy", grab())
+                        elif where == "orders":
+                            if dump(ds, 0x3DA0, 2) == bytes(2):
+                                z.writestr(f"{case}/orders{rounds}", grab())
+                                rounds += 1
+                        else:
+                            break
+                    now = grab()
+                    z.writestr(f"{case}/exit", now)
+                    done[case] = dict(seconds=round(time.monotonic() - began, 1), rounds=rounds, shots=shots)
+            result["finished"] = True
+
+        def watch():
+            """The game plays itself; every call of the watched functions is saved as NNNN-name/entry, /exit and its registers."""
+            run_to(base + 0x977, 0x40E, "strategy loop")
+            call("EXEC BPDEL *")
+            for off in (0x5A, 0x5C, 0x5E, 0x60):               # both sides: no messages, led by the computer
+                call(f"EXEC SM {ds:04X}:{off:04X} 00 00")
+            for p in a.poke:
+                off, data = p.split("=")
+                call(f"EXEC SM {ds:04X}:{int(off, 16):04X} " + " ".join(f"{b:03X}" for b in bytes.fromhex(data)))
+            if a.thin:
+                for div in range(0x14FC, 0x14FC + 64 * 22, 22):
+                    v = [int.from_bytes(dump(ds, div + 6 + i, 2), "little") // a.thin for i in (0, 2, 4)]
+                    call(f"EXEC SM {ds:04X}:{div + 6:04X} " + " ".join(f"{b:03X}" for x in v for b in x.to_bytes(2, "little")))
+            points, left = {}, {}
+            for w in a.watch:
+                name, at = w.split("=")
+                seg, off, *limit = at.split(":")
+                points[name] = (base + int(seg, 16) - 0x1000, int(off, 16))
+                left[name] = int(limit[0]) if limit else 1 << 30
+            result.update(load_base=base, poke=a.poke, thin=a.thin, watch=a.watch)
+            log, began = result.setdefault("calls", []), time.monotonic()
+
+            def arm(at):
+                call("EXEC BPDEL *")
+                for seg, off in at:
+                    call(f"EXEC BP {seg:04X}:{off:04X}")
+            def go(at, z):
+                try:
+                    return run_any(at, 45)
+                except TimeoutError:                           # where the game waits: far return addresses on its stack
+                    r = regs()
+                    st = dump(r["SS"], r["SP"], 0x200)
+                    z.writestr("stuck", dump(ds, 0, 0x8000) + dump(ds, 0x8000, 0x8000))
+                    word = lambda k: int.from_bytes(st[k:k + 2], "little")
+                    result.update(registers=r, stack=[f"{word(k + 2) - base + 0x1000:04x}:{word(k):04x}" for k in range(0, 0x1FC, 2)
+                                                      if base <= word(k + 2) < base + 0x4000])
+                    raise
+            if a.organize:
+                organize(arm, lambda: dump(ds, 0, 0x8000) + dump(ds, 0x8000, 0x8000), log)
+                result["finished"] = True
+                return
+            with zipfile.ZipFile(out / f"{a.name}-watch.zip", "w", zipfile.ZIP_DEFLATED) as z:
+                while points and time.monotonic() - began < a.seconds:
+                    arm(points.values())
+                    name, _ = go(points, z)
+                    r = regs()
+                    stack = dump(r["SS"], r["SP"], 4)
+                    key = f"{len(log):04d}-{name}"
+                    z.writestr(f"{key}/entry", dump(ds, 0, 0x8000) + dump(ds, 0x8000, 0x8000))
+                    back = int.from_bytes(stack[2:], "little"), int.from_bytes(stack[:2], "little")
+                    arm([back])
+                    go(dict(back=back), z)
+                    z.writestr(f"{key}/exit", dump(ds, 0, 0x8000) + dump(ds, 0x8000, 0x8000))
+                    log.append(dict(name=name, AX=r["AX"], BX=r["BX"], DX=r["DX"], AX_out=regs(["AX"])["AX"]))
+                    left[name] -= 1
+                    if not left[name]:
+                        del points[name]
+            result["finished"] = True
+
+        def invoke():
+            module, name, campaign = a.invoke.split(":")
+            cases = getattr(importlib.import_module(module), name)
+            code = base + 0x977
+            grab = lambda: dump(ds, 0, 0x8000) + dump(ds, 0x8000, 0x8000)
+            run_to(code, 0x4B0, "between two turns")
+            now = snapshot = grab()
+            r = regs(); sp = r["SP"]
+            call("EXEC BPDEL *")
+            points = dict(back=(code, 0x4B4), turn=(code, 0x4B0), key=(base + 0xA8E, 0x4C))
+            if module == "picture_cases":
+                points["shown"] = (base, 0x2674)                       # the event picture is about to be taken off
+            for seg, off in points.values():
+                call(f"EXEC BP {seg:04X}:{off:04X}")
+            result["load_base"], done = base, result.setdefault("cases", {})
+            word = lambda v: f"{v & 255:03X} {v >> 8:03X}"
+            def photo(case):                                          # waits in code put into the text buffer of the messages
+                call(f"EXEC SM {ds:04X}:E226 0B9 040 000 0FB 0F4 0E2 0FD 090")     # mov cx, 64; sti; wait: hlt; loop wait; nop
+                call(f"EXEC SR CS {ds:X}"); call("EXEC SR IP E226"); call("EXEC BPDEL *"); call(f"EXEC BP {ds:04X}:E22D")
+                run_any(dict(waited=(ds, 0xE22D)), 20)
+                window_image(proc.pid).save(out / f"{a.name}-{case}.png")
+
+            with zipfile.ZipFile(out / f"{a.name}-invoke.zip", "w", zipfile.ZIP_DEFLATED) as z:
+                for case, image, target, show in cases(bytes(snapshot), int(campaign) if campaign.isdigit() else campaign):
+                    top = sp - 0x800
+                    if show in ("picture", "after") and done:           # keep the heap of the game as it is
+                        image = bytes(b if b != c else n for b, c, n in zip(image, snapshot, now))
+                    for i in range(0, top, 16):
+                        if now[i:i + 16] != image[i:i + 16] and i + 16 <= top:
+                            call(f"EXEC SM {ds:04X}:{i:04X} " + " ".join(f"{b:03X}" for b in image[i:i + 16]))
+                    for k in ("SS", "BP", "SI", "DI"):
+                        call(f"EXEC SR {k} {r[k]:X}")
+                    call(f"EXEC SR DS {ds:X}")
+                    if target:
+                        call(f"EXEC SM {r['SS']:04X}:{sp - 4:04X} {word(0x4B4)} {word(code)}")
+                        stack = target[3] if len(target) > 3 else ()   # words the function takes from the stack and removes
+                        if stack:
+                            call(f"EXEC SM {r['SS']:04X}:{sp - 4 - 2 * len(stack):04X} {word(0x4B4)} {word(code)} " + " ".join(map(word, stack)))
+                        call(f"EXEC SR SP {sp - 4 - 2 * len(stack):X}"); call(f"EXEC SR CS {base + target[0] - 0x1000:X}"); call(f"EXEC SR IP {target[1]:X}")
+                        for k, v in (target[2] if len(target) > 2 else {}).items():
+                            call(f"EXEC SR {k} {v:X}")
+                    else:
+                        call(f"EXEC SR SP {sp:X}"); call(f"EXEC SR CS {code:X}"); call("EXEC SR IP 438")
+                    z.writestr(f"{case}/entry", grab())
+                    while True:
+                        where, q = run_any(points, 40)
+                        if where == "shown":                           # let the window show it, then go on
+                            keep = regs()
+                            photo(case)
+                            call("EXEC BPDEL *")
+                            for k in ("AX", "BX", "CX", "DX", "SI", "DI", "BP", "SP", "DS", "ES", "CS", "IP"):
+                                if k in keep:
+                                    call(f"EXEC SR {k} {keep[k]:X}")
+                            for n, (seg, off) in points.items():
+                                if n != "shown":
+                                    call(f"EXEC BP {seg:04X}:{off:04X}")
+                            where, q = run_any({n: v for n, v in points.items() if n != "shown"}, 40)
+                            call(f"EXEC BP {base:04X}:2674")
+                        if where != "key":
+                            break
+                        call("EXEC SR AX 0"); call(f"EXEC SR CS {base + 0x20B3:X}"); call("EXEC SR IP 10CA")      # do not wait for a key
+                    now = grab()
+                    if show == "after":
+                        photo(case)
+                        call("EXEC BPDEL *")
+                        for seg, off in points.values():
+                            call(f"EXEC BP {seg:04X}:{off:04X}")
+                    z.writestr(f"{case}/exit", now)
+                    done[case] = dict(target=target and f"{target[0]:04x}:{target[1]:04x}", AX=q["AX"])
+                    if target and len(target) > 2:
+                        done[case]["registers"] = target[2]
+                    if show is True and q["AX"]:                       # 1977:04bb -> 190d:06a8, the final picture
+                        where, _ = run_any(dict(key=points["key"]), 40)
+                        call("EXEC BPDEL *"); call("EXEC RUN"); time.sleep(0.6)
+                        window_image(proc.pid).save(out / f"{a.name}-{case}.png")
+                        done[case]["screen"] = True
+                        poll = (r["CS"] - 0x977 + 0xA8E, 0x20C) if dump(ds, 0x4502, 1)[0] else (base, 0x4066)
+                        call(f"EXEC BP {poll[0]:04X}:{poll[1]:04X}")        # the key loop of the final screen
+                        for _ in range(200):
+                            time.sleep(0.03)
+                            q = regs(["CS", "IP"])
+                            if (q["CS"], q["IP"]) == poll:
+                                break
+                        else:
+                            raise TimeoutError("final screen: no key loop")
+                        call("EXEC BPDEL *")
+                        for seg, off in points.values():
+                            call(f"EXEC BP {seg:04X}:{off:04X}")
+                        now = grab()
+            result["finished"] = True
+
+        def organize(arm, grab, log):
+            """30b3:1f4e of the game with random choices: DGROUP before 30b3:1b4e and after the choice of headquarters."""
+            import random
+            import supply_model as sm
+            rnd = random.Random(a.name)
+            at = lambda seg, off: (base + seg - 0x1000, off)
+            points = dict(turn=at(0x2389, 0x9EC), menu=at(0x1A8E, 0xBC0), ask=at(0x2707, 0x75A), number=at(0x30B3, 0xDA),
+                          share=at(0x30B3, 0x5B8), entry=at(0x30B3, 0x1B4E))
+            arm(points.values())
+
+            def jump(to, ax=None, pick=None):
+                if pick is not None:
+                    call(f"EXEC SM {ds:04X}:E2F4 {pick:02X}")
+                if ax is not None:
+                    call(f"EXEC SR AX {ax:X}")
+                seg, off = at(0x30B3, to)
+                call(f"EXEC SR CS {seg:04X}"); call(f"EXEC SR IP {off:04X}")
+            OUT, OUT4, PICK_HQ = 0x10CA, 0x103, 0x10B8
+            with zipfile.ZipFile(out / f"{a.name}-watch.zip", "w", zipfile.ZIP_DEFLATED) as z:
+                moves, item, done, open_case, turns, tries = [], None, 0, None, 0, 0
+                while True:
+                    name, r = run_any(points, 60)
+                    if name == "turn":
+                        turns += 1; in_turn = 0
+                        if turns > 40:
+                            return
+                        jump(0x1F4E)
+                    elif name == "menu":
+                        back = int.from_bytes(dump(regs()["SS"], regs()["SP"], 2), "little")
+                        if r["BX"] == 0x5906:
+                            pick = rnd.randrange(dump(ds, 0x5910, 1)[0] - 1)
+                            open_case["hq"].append(pick)
+                            jump(PICK_HQ, pick=pick)
+                        elif back == 0x1FC3:                   # which unit
+                            if open_case:
+                                z.writestr(f"{done:04d}/exit", grab())
+                                log.append(open_case); open_case = None; done += 1
+                                if done == a.organize:
+                                    return
+                            g = grab(); n = g[0x5852] - 1; side = g[0x62]
+                            units = [int.from_bytes(g[0xCFC6 + 2 * i:0xCFC8 + 2 * i], "little") for i in range(n)]
+                            s = sm.Reorganization(bytearray(g))
+                            tries += 1
+                            if in_turn == 4 or tries > 12 * a.organize:
+                                jump(OUT, 0); continue
+                            in_turn += 1
+                            pick = rnd.randrange(n)
+                            case = dict(side=side, candidates=units, candidates_equal=units == s.candidates(side), div=units[pick])
+                            jump(OUT, 1, pick)
+                        elif r["BX"] == 0x5848:                # with which unit
+                            g = grab(); n = g[0x5852] - 1
+                            units = [int.from_bytes(g[0xCFC6 + 2 * i:0xCFC8 + 2 * i], "little") for i in range(n)]
+                            case.update(partners=units, partners_equal=units == sm.Reorganization(bytearray(g)).partners(case["div"]))
+                            jump(OUT, 1, rnd.randrange(n))
+                        elif r["BX"] == 0x9832:                # slot
+                            if moves is None:
+                                moves = plan(rnd, grab())
+                            if moves:
+                                item = moves.pop()
+                                jump(OUT, 1, item[0])
+                            else:
+                                jump(OUT, 0)
+                        elif r["BX"] == 0x97B4:                # kind of arms
+                            jump(OUT, 1, item[1])
+                        else:
+                            raise RuntimeError(f"unknown menu {r['BX']:04x} from {back:04x}")
+                    elif name == "ask":
+                        if 0x9A00 <= r["BX"] < 0x9B00:
+                            jump(OUT, 1)
+                        else:                                  # "Organize the force in <city>?"
+                            jump(OUT, int(rnd.random() < 0.6))
+                        moves = None if r["BX"] != 0x9A94 else moves
+                    elif name == "number":
+                        jump(OUT4, item[2])
+                    elif name == "share":
+                        jump(OUT, 1)
+                    else:
+                        open_case = dict(case, hq=[], first=r["AX"] & 255, second=regs(["DX"])["DX"] & 255, garrison=r["BX"] & 255)
+                        z.writestr(f"{done:04d}/entry", grab())
+
         connect()
         for _ in range(8):                                     # the link is re-opened when DEBUGBOX MAIN starts
             time.sleep(3)
@@ -211,6 +573,12 @@ def main():
                         result["frames_error"] = str(e)
                     time.sleep(a.pause)
             threading.Thread(target=frames, daemon=True).start()
+        if a.invoke:
+            return invoke()
+        if a.watch is not None:
+            return watch()
+        if a.series:
+            return tactical_series() if a.tactical else series()
         if a.tactical:
             return tactical()
         run_to(base + SEG, OFF, "battle entry")
@@ -219,7 +587,7 @@ def main():
             raise RuntimeError(f"unexpected DS {r}")
         result["state_before"] = dump(ds, STATE, 4)[::-1].hex()
         if a.state:
-            call(f"EXEC SM {ds:04X}:{STATE:04X} " + " ".join(f"{b:02X}" for b in int(a.state, 16).to_bytes(4, "little")))
+            call(f"EXEC SM {ds:04X}:{STATE:04X} " + " ".join(f"{b:03X}" for b in int(a.state, 16).to_bytes(4, "little")))
         result["command_before"] = dump(ds, 0x2FA8, 4).hex()
         if a.command:
             call(f"EXEC SM {ds:04X}:2FA8 {a.command[0]:02X} 00 {a.command[1]:02X} 00")
@@ -247,7 +615,7 @@ def main():
         shutil.rmtree(game)                                    # our own copy, made above
         cfg.unlink(missing_ok=True)
         (out / f"{a.name}.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
-        print(json.dumps({k: len(v) if k == "shots" else v for k, v in result.items()}))
+        print(json.dumps({k: len(v) if k in ("shots", "calls") else v for k, v in result.items()}))
 
 
 if __name__ == "__main__":

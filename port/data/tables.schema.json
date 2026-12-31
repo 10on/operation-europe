@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tables common to all campaigns, format 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "terrain", "ground", "units", "moveClass", "moveCost"],
+  "properties": {
+    "format": { "const": 1 },
+    "terrain": { "type": "array", "minItems": 11, "maxItems": 11, "items": { "type": "string", "minLength": 1 } },
+    "ground": { "type": "array", "minItems": 11, "maxItems": 11, "items": { "type": "string", "minLength": 1 } },
+    "units": {
+      "type": "array", "minItems": 158, "maxItems": 158,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["name", "arm", "nations", "at", "ap", "defense", "speed", "moveRange", "gunRange"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 }, "arm": { "$ref": "#/$defs/arm" },
+          "nations": { "type": "array", "items": { "enum": ["GER", "ITY", "USA", "ENG", "FRN", "RUS"] } },
+          "at": { "$ref": "#/$defs/byte" }, "ap": { "$ref": "#/$defs/byte" }, "defense": { "$ref": "#/$defs/byte" }, "speed": { "$ref": "#/$defs/byte" },
+          "moveRange": { "type": "integer", "minimum": 0 }, "gunRange": { "$ref": "#/$defs/byte" }
+        }
+      }
+    },
+    "moveClass": {
+      "type": "object", "additionalProperties": false,
+      "required": ["Infnty", "Mech", "Armor", "Tanks", "Arty", "Enginr", "Repair", "Supply"],
+      "properties": {
+        "Infnty": { "$ref": "#/$defs/class" }, "Mech": { "$ref": "#/$defs/class" }, "Armor": { "$ref": "#/$defs/class" }, "Tanks": { "$ref": "#/$defs/class" },
+        "Arty": { "$ref": "#/$defs/class" }, "Enginr": { "$ref": "#/$defs/class" }, "Repair": { "$ref": "#/$defs/class" }, "Supply": { "$ref": "#/$defs/class" }
+      }
+    },
+    "moveCost": {
+      "type": "object", "additionalProperties": false,
+      "required": ["Clear", "Cloudy", "Rain", "Snow", "Fog", "Stormy"],
+      "properties": {
+        "Clear": { "$ref": "#/$defs/moveCost" }, "Cloudy": { "$ref": "#/$defs/moveCost" }, "Rain": { "$ref": "#/$defs/moveCost" },
+        "Snow": { "$ref": "#/$defs/moveCost" }, "Fog": { "$ref": "#/$defs/moveCost" }, "Stormy": { "$ref": "#/$defs/moveCost" }
+      }
+    }
+  },
+  "$defs": {
+    "arm": { "enum": ["Infnty", "Mech", "Armor", "Tanks", "Arty", "Enginr", "Repair", "Supply"] },
+    "byte": { "type": "integer", "minimum": 0, "maximum": 255 },
+    "class": { "type": "integer", "minimum": 0, "maximum": 4 },
+    "moveCost": {
+      "type": "array", "minItems": 11, "maxItems": 11,
+      "items": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "$ref": "#/$defs/byte" } }
+    }
+  }
+}

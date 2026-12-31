@@ -9,6 +9,7 @@
 | `Operation_Europe_Path_To_Victory_1939_To_45/` | **Оригинал DOS-версии** (43 файла по инвентаризации 2026-10-26, только чтение) |
 | `Operation Europe - Path to Victory 1939-45 (USA).gen` | ROM Sega Genesis, 1 МБ (SHA-256 `75a424e4…b53b8a`) |
 | `operation-europe-research/` | Исследовательский стенд: документация, скрипты, схемы отчётов |
+| `port/` | Браузерный порт: [`DESIGN.md`](port/DESIGN.md), сборка и проверка — `npm test` |
 | `AGENTS.md` | Быстрый вход для AI-агентов (читать первым) |
 
 Подробный план и протоколы — в `operation-europe-research/` (`README.md`, `AGENTS.md`, `docs/00…12`, `PIPELINE.md`).

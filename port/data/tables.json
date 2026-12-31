@@ -1,0 +1,2579 @@
+{
+ "format": 1,
+ "terrain": [
+  "Can't enter",
+  "City",
+  "Road",
+  "Plains",
+  "Desert",
+  "River",
+  "Swamp",
+  "Wasteland",
+  "Forest",
+  "Hill",
+  "Bridge"
+ ],
+ "ground": [
+  "Road",
+  "Plain",
+  "Desert",
+  "River",
+  "Swamp",
+  "Rough",
+  "Forest",
+  "Hills",
+  "Bridge",
+  "Building",
+  "Bunker"
+ ],
+ "units": [
+  {
+   "name": "Supply Unit",
+   "arm": "Supply",
+   "nations": [
+    "GER"
+   ],
+   "at": 1,
+   "ap": 1,
+   "defense": 0,
+   "speed": 80,
+   "moveRange": 3000,
+   "gunRange": 1
+  },
+  {
+   "name": "Repair Unit",
+   "arm": "Repair",
+   "nations": [
+    "GER"
+   ],
+   "at": 1,
+   "ap": 1,
+   "defense": 0,
+   "speed": 80,
+   "moveRange": 400,
+   "gunRange": 1
+  },
+  {
+   "name": "Infantry I",
+   "arm": "Infnty",
+   "nations": [
+    "GER"
+   ],
+   "at": 16,
+   "ap": 10,
+   "defense": 10,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 1
+  },
+  {
+   "name": "Infantry II",
+   "arm": "Infnty",
+   "nations": [
+    "GER"
+   ],
+   "at": 22,
+   "ap": 15,
+   "defense": 15,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 1
+  },
+  {
+   "name": "Civil Grndier",
+   "arm": "Infnty",
+   "nations": [
+    "GER"
+   ],
+   "at": 14,
+   "ap": 7,
+   "defense": 5,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 1
+  },
+  {
+   "name": "Combat Enginr",
+   "arm": "Infnty",
+   "nations": [
+    "GER"
+   ],
+   "at": 30,
+   "ap": 25,
+   "defense": 20,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 1
+  },
+  {
+   "name": "Paratroop",
+   "arm": "Infnty",
+   "nations": [
+    "GER"
+   ],
+   "at": 24,
+   "ap": 20,
+   "defense": 20,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 1
+  },
+  {
+   "name": "Mechanized",
+   "arm": "Mech",
+   "nations": [
+    "GER"
+   ],
+   "at": 16,
+   "ap": 15,
+   "defense": 15,
+   "speed": 80,
+   "moveRange": 400,
+   "gunRange": 1
+  },
+  {
+   "name": "APC HalfTrack",
+   "arm": "Armor",
+   "nations": [
+    "GER"
+   ],
+   "at": 16,
+   "ap": 15,
+   "defense": 25,
+   "speed": 50,
+   "moveRange": 300,
+   "gunRange": 1
+  },
+  {
+   "name": "Grenadier I",
+   "arm": "Armor",
+   "nations": [
+    "GER"
+   ],
+   "at": 18,
+   "ap": 20,
+   "defense": 30,
+   "speed": 50,
+   "moveRange": 300,
+   "gunRange": 1
+  },
+  {
+   "name": "Grenadier II",
+   "arm": "Armor",
+   "nations": [
+    "GER"
+   ],
+   "at": 28,
+   "ap": 20,
+   "defense": 35,
+   "speed": 50,
+   "moveRange": 300,
+   "gunRange": 1
+  },
+  {
+   "name": "Engineer Unit",
+   "arm": "Enginr",
+   "nations": [
+    "GER"
+   ],
+   "at": 10,
+   "ap": 5,
+   "defense": 15,
+   "speed": 50,
+   "moveRange": 300,
+   "gunRange": 1
+  },
+  {
+   "name": "Pzkpfw I",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 10,
+   "ap": 10,
+   "defense": 6,
+   "speed": 40,
+   "moveRange": 139,
+   "gunRange": 1
+  },
+  {
+   "name": "Pzkpfw II",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 14,
+   "ap": 11,
+   "defense": 15,
+   "speed": 40,
+   "moveRange": 190,
+   "gunRange": 1
+  },
+  {
+   "name": "Pzkpfw 35t",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 23,
+   "ap": 21,
+   "defense": 15,
+   "speed": 40,
+   "moveRange": 189,
+   "gunRange": 1
+  },
+  {
+   "name": "Pzkpfw 38t",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 28,
+   "ap": 21,
+   "defense": 23,
+   "speed": 56,
+   "moveRange": 202,
+   "gunRange": 1
+  },
+  {
+   "name": "Pzkpfw IIID",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 26,
+   "ap": 21,
+   "defense": 25,
+   "speed": 40,
+   "moveRange": 166,
+   "gunRange": 1
+  },
+  {
+   "name": "Pzkpfw IIIE",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 38,
+   "ap": 21,
+   "defense": 25,
+   "speed": 40,
+   "moveRange": 166,
+   "gunRange": 1
+  },
+  {
+   "name": "Pzkpfw IIIJ",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 47,
+   "ap": 29,
+   "defense": 27,
+   "speed": 40,
+   "moveRange": 166,
+   "gunRange": 1
+  },
+  {
+   "name": "Pzkpfw IIIL",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 47,
+   "ap": 29,
+   "defense": 29,
+   "speed": 40,
+   "moveRange": 153,
+   "gunRange": 1
+  },
+  {
+   "name": "Pzkpfw IIIM",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 47,
+   "ap": 29,
+   "defense": 28,
+   "speed": 40,
+   "moveRange": 153,
+   "gunRange": 1
+  },
+  {
+   "name": "Pzkpfw IVD",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 41,
+   "ap": 43,
+   "defense": 14,
+   "speed": 42,
+   "moveRange": 211,
+   "gunRange": 1
+  },
+  {
+   "name": "Pzkpfw IVF1",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 41,
+   "ap": 43,
+   "defense": 19,
+   "speed": 40,
+   "moveRange": 211,
+   "gunRange": 1
+  },
+  {
+   "name": "Pzkpfw IVF2",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 57,
+   "ap": 43,
+   "defense": 19,
+   "speed": 40,
+   "moveRange": 211,
+   "gunRange": 1
+  },
+  {
+   "name": "Pzkpfw IVG",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 57,
+   "ap": 43,
+   "defense": 24,
+   "speed": 38,
+   "moveRange": 211,
+   "gunRange": 1
+  },
+  {
+   "name": "Pzkpfw IVH",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 60,
+   "ap": 43,
+   "defense": 29,
+   "speed": 38,
+   "moveRange": 211,
+   "gunRange": 1
+  },
+  {
+   "name": "Panther D",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 82,
+   "ap": 43,
+   "defense": 40,
+   "speed": 55,
+   "moveRange": 248,
+   "gunRange": 1
+  },
+  {
+   "name": "Panther G",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 82,
+   "ap": 43,
+   "defense": 46,
+   "speed": 55,
+   "moveRange": 248,
+   "gunRange": 1
+  },
+  {
+   "name": "Tiger I",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 77,
+   "ap": 51,
+   "defense": 49,
+   "speed": 40,
+   "moveRange": 100,
+   "gunRange": 1
+  },
+  {
+   "name": "Tiger II",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 98,
+   "ap": 51,
+   "defense": 83,
+   "speed": 38,
+   "moveRange": 130,
+   "gunRange": 1
+  },
+  {
+   "name": "StuG IIIB",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 37,
+   "ap": 43,
+   "defense": 34,
+   "speed": 40,
+   "moveRange": 155,
+   "gunRange": 1
+  },
+  {
+   "name": "StuG IIIF",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 45,
+   "ap": 43,
+   "defense": 35,
+   "speed": 40,
+   "moveRange": 155,
+   "gunRange": 1
+  },
+  {
+   "name": "StuG IIIG/75",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 51,
+   "ap": 43,
+   "defense": 36,
+   "speed": 40,
+   "moveRange": 155,
+   "gunRange": 1
+  },
+  {
+   "name": "StuG IIIG/105",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 41,
+   "ap": 61,
+   "defense": 36,
+   "speed": 40,
+   "moveRange": 155,
+   "gunRange": 1
+  },
+  {
+   "name": "StuG IVG",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 51,
+   "ap": 43,
+   "defense": 30,
+   "speed": 40,
+   "moveRange": 211,
+   "gunRange": 1
+  },
+  {
+   "name": "StuG IVL70",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 74,
+   "ap": 43,
+   "defense": 40,
+   "speed": 35,
+   "moveRange": 211,
+   "gunRange": 1
+  },
+  {
+   "name": "Jagdpanther",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 88,
+   "ap": 51,
+   "defense": 41,
+   "speed": 55,
+   "moveRange": 255,
+   "gunRange": 1
+  },
+  {
+   "name": "Elefant",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 88,
+   "ap": 51,
+   "defense": 91,
+   "speed": 20,
+   "moveRange": 151,
+   "gunRange": 1
+  },
+  {
+   "name": "Jagdtiger",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 99,
+   "ap": 74,
+   "defense": 99,
+   "speed": 35,
+   "moveRange": 130,
+   "gunRange": 1
+  },
+  {
+   "name": "Marder II",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 48,
+   "ap": 43,
+   "defense": 15,
+   "speed": 56,
+   "moveRange": 202,
+   "gunRange": 1
+  },
+  {
+   "name": "Nashorne",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 88,
+   "ap": 51,
+   "defense": 15,
+   "speed": 40,
+   "moveRange": 155,
+   "gunRange": 1
+  },
+  {
+   "name": "Hetzer",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 51,
+   "ap": 43,
+   "defense": 29,
+   "speed": 40,
+   "moveRange": 178,
+   "gunRange": 1
+  },
+  {
+   "name": "Hetzer D",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 74,
+   "ap": 43,
+   "defense": 29,
+   "speed": 40,
+   "moveRange": 178,
+   "gunRange": 1
+  },
+  {
+   "name": "Brummbar",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 23,
+   "ap": 87,
+   "defense": 45,
+   "speed": 40,
+   "moveRange": 211,
+   "gunRange": 1
+  },
+  {
+   "name": "Wespe",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 40,
+   "ap": 61,
+   "defense": 6,
+   "speed": 35,
+   "moveRange": 200,
+   "gunRange": 6
+  },
+  {
+   "name": "Hummel",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 45,
+   "ap": 87,
+   "defense": 9,
+   "speed": 40,
+   "moveRange": 200,
+   "gunRange": 7
+  },
+  {
+   "name": "Maultier",
+   "arm": "Tanks",
+   "nations": [
+    "GER"
+   ],
+   "at": 46,
+   "ap": 90,
+   "defense": 6,
+   "speed": 50,
+   "moveRange": 300,
+   "gunRange": 5
+  },
+  {
+   "name": "37mmPAK",
+   "arm": "Arty",
+   "nations": [
+    "GER"
+   ],
+   "at": 16,
+   "ap": 21,
+   "defense": 15,
+   "speed": 30,
+   "moveRange": 200,
+   "gunRange": 1
+  },
+  {
+   "name": "50mmPAK",
+   "arm": "Arty",
+   "nations": [
+    "GER"
+   ],
+   "at": 38,
+   "ap": 29,
+   "defense": 15,
+   "speed": 30,
+   "moveRange": 200,
+   "gunRange": 1
+  },
+  {
+   "name": "75mmPAK",
+   "arm": "Arty",
+   "nations": [
+    "GER"
+   ],
+   "at": 43,
+   "ap": 43,
+   "defense": 15,
+   "speed": 30,
+   "moveRange": 200,
+   "gunRange": 1
+  },
+  {
+   "name": "88mmPAK",
+   "arm": "Arty",
+   "nations": [
+    "GER"
+   ],
+   "at": 79,
+   "ap": 51,
+   "defense": 15,
+   "speed": 30,
+   "moveRange": 200,
+   "gunRange": 1
+  },
+  {
+   "name": "105mm Guns",
+   "arm": "Arty",
+   "nations": [
+    "GER"
+   ],
+   "at": 40,
+   "ap": 61,
+   "defense": 0,
+   "speed": 25,
+   "moveRange": 200,
+   "gunRange": 6
+  },
+  {
+   "name": "128mm Guns",
+   "arm": "Arty",
+   "nations": [
+    "GER"
+   ],
+   "at": 43,
+   "ap": 74,
+   "defense": 0,
+   "speed": 25,
+   "moveRange": 200,
+   "gunRange": 6
+  },
+  {
+   "name": "150mm Guns",
+   "arm": "Arty",
+   "nations": [
+    "GER"
+   ],
+   "at": 45,
+   "ap": 87,
+   "defense": 0,
+   "speed": 25,
+   "moveRange": 200,
+   "gunRange": 7
+  },
+  {
+   "name": "170mm Guns",
+   "arm": "Arty",
+   "nations": [
+    "GER"
+   ],
+   "at": 47,
+   "ap": 99,
+   "defense": 0,
+   "speed": 25,
+   "moveRange": 200,
+   "gunRange": 7
+  },
+  {
+   "name": "Nebelwerfer",
+   "arm": "Arty",
+   "nations": [
+    "GER"
+   ],
+   "at": 46,
+   "ap": 90,
+   "defense": 0,
+   "speed": 35,
+   "moveRange": 200,
+   "gunRange": 5
+  },
+  {
+   "name": "Supply Unit",
+   "arm": "Supply",
+   "nations": [
+    "ITY"
+   ],
+   "at": 1,
+   "ap": 1,
+   "defense": 0,
+   "speed": 80,
+   "moveRange": 3000,
+   "gunRange": 1
+  },
+  {
+   "name": "Repair Unit",
+   "arm": "Repair",
+   "nations": [
+    "ITY"
+   ],
+   "at": 1,
+   "ap": 1,
+   "defense": 0,
+   "speed": 80,
+   "moveRange": 400,
+   "gunRange": 1
+  },
+  {
+   "name": "Infantry I",
+   "arm": "Infnty",
+   "nations": [
+    "ITY"
+   ],
+   "at": 10,
+   "ap": 5,
+   "defense": 5,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 1
+  },
+  {
+   "name": "Infantry II",
+   "arm": "Infnty",
+   "nations": [
+    "ITY"
+   ],
+   "at": 15,
+   "ap": 5,
+   "defense": 10,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 1
+  },
+  {
+   "name": "Mechanized",
+   "arm": "Mech",
+   "nations": [
+    "ITY"
+   ],
+   "at": 10,
+   "ap": 10,
+   "defense": 10,
+   "speed": 80,
+   "moveRange": 400,
+   "gunRange": 1
+  },
+  {
+   "name": "Paratroop",
+   "arm": "Infnty",
+   "nations": [
+    "ENG"
+   ],
+   "at": 22,
+   "ap": 20,
+   "defense": 22,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 1
+  },
+  {
+   "name": "Infantry",
+   "arm": "Infnty",
+   "nations": [
+    "USA"
+   ],
+   "at": 16,
+   "ap": 10,
+   "defense": 10,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 1
+  },
+  {
+   "name": "Engineer Unit",
+   "arm": "Enginr",
+   "nations": [
+    "ITY"
+   ],
+   "at": 10,
+   "ap": 5,
+   "defense": 15,
+   "speed": 50,
+   "moveRange": 300,
+   "gunRange": 1
+  },
+  {
+   "name": "L3",
+   "arm": "Tanks",
+   "nations": [
+    "ITY"
+   ],
+   "at": 10,
+   "ap": 10,
+   "defense": 6,
+   "speed": 42,
+   "moveRange": 142,
+   "gunRange": 1
+  },
+  {
+   "name": "M13/40",
+   "arm": "Tanks",
+   "nations": [
+    "ITY"
+   ],
+   "at": 23,
+   "ap": 27,
+   "defense": 17,
+   "speed": 30,
+   "moveRange": 199,
+   "gunRange": 1
+  },
+  {
+   "name": "Semovente 75/34",
+   "arm": "Tanks",
+   "nations": [
+    "ITY"
+   ],
+   "at": 29,
+   "ap": 43,
+   "defense": 17,
+   "speed": 40,
+   "moveRange": 199,
+   "gunRange": 1
+  },
+  {
+   "name": "P40",
+   "arm": "Tanks",
+   "nations": [
+    "ITY"
+   ],
+   "at": 40,
+   "ap": 43,
+   "defense": 26,
+   "speed": 40,
+   "moveRange": 276,
+   "gunRange": 1
+  },
+  {
+   "name": "75/27",
+   "arm": "Arty",
+   "nations": [
+    "ITY"
+   ],
+   "at": 25,
+   "ap": 43,
+   "defense": 15,
+   "speed": 30,
+   "moveRange": 200,
+   "gunRange": 1
+  },
+  {
+   "name": "75/32",
+   "arm": "Arty",
+   "nations": [
+    "ITY"
+   ],
+   "at": 31,
+   "ap": 43,
+   "defense": 15,
+   "speed": 30,
+   "moveRange": 200,
+   "gunRange": 1
+  },
+  {
+   "name": "149mm Guns",
+   "arm": "Arty",
+   "nations": [
+    "ITY"
+   ],
+   "at": 48,
+   "ap": 87,
+   "defense": 0,
+   "speed": 25,
+   "moveRange": 200,
+   "gunRange": 7
+  },
+  {
+   "name": "Supply Unit",
+   "arm": "Supply",
+   "nations": [
+    "USA"
+   ],
+   "at": 1,
+   "ap": 1,
+   "defense": 0,
+   "speed": 80,
+   "moveRange": 3000,
+   "gunRange": 1
+  },
+  {
+   "name": "Repair Unit",
+   "arm": "Repair",
+   "nations": [
+    "USA"
+   ],
+   "at": 1,
+   "ap": 1,
+   "defense": 0,
+   "speed": 80,
+   "moveRange": 400,
+   "gunRange": 1
+  },
+  {
+   "name": "Paratroop",
+   "arm": "Infnty",
+   "nations": [
+    "USA"
+   ],
+   "at": 24,
+   "ap": 20,
+   "defense": 20,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 1
+  },
+  {
+   "name": "Mechanized",
+   "arm": "Mech",
+   "nations": [
+    "USA"
+   ],
+   "at": 26,
+   "ap": 20,
+   "defense": 15,
+   "speed": 80,
+   "moveRange": 400,
+   "gunRange": 1
+  },
+  {
+   "name": "APC HalfTrack",
+   "arm": "Armor",
+   "nations": [
+    "USA"
+   ],
+   "at": 26,
+   "ap": 20,
+   "defense": 35,
+   "speed": 72,
+   "moveRange": 360,
+   "gunRange": 1
+  },
+  {
+   "name": "Engineer Unit",
+   "arm": "Enginr",
+   "nations": [
+    "USA"
+   ],
+   "at": 10,
+   "ap": 5,
+   "defense": 15,
+   "speed": 72,
+   "moveRange": 360,
+   "gunRange": 1
+  },
+  {
+   "name": "Chaffee",
+   "arm": "Tanks",
+   "nations": [
+    "USA"
+   ],
+   "at": 44,
+   "ap": 43,
+   "defense": 17,
+   "speed": 70,
+   "moveRange": 300,
+   "gunRange": 1
+  },
+  {
+   "name": "M36",
+   "arm": "Tanks",
+   "nations": [
+    "USA"
+   ],
+   "at": 71,
+   "ap": 52,
+   "defense": 29,
+   "speed": 42,
+   "moveRange": 248,
+   "gunRange": 1
+  },
+  {
+   "name": "Pershing",
+   "arm": "Tanks",
+   "nations": [
+    "USA"
+   ],
+   "at": 71,
+   "ap": 52,
+   "defense": 52,
+   "speed": 44,
+   "moveRange": 175,
+   "gunRange": 1
+  },
+  {
+   "name": "105mm Self-Prop",
+   "arm": "Tanks",
+   "nations": [
+    "USA"
+   ],
+   "at": 44,
+   "ap": 1,
+   "defense": 15,
+   "speed": 40,
+   "moveRange": 250,
+   "gunRange": 6
+  },
+  {
+   "name": "155mm Self-Prop",
+   "arm": "Tanks",
+   "nations": [
+    "USA"
+   ],
+   "at": 49,
+   "ap": 90,
+   "defense": 15,
+   "speed": 38,
+   "moveRange": 250,
+   "gunRange": 7
+  },
+  {
+   "name": "75mm Guns",
+   "arm": "Arty",
+   "nations": [
+    "USA"
+   ],
+   "at": 50,
+   "ap": 43,
+   "defense": 15,
+   "speed": 40,
+   "moveRange": 200,
+   "gunRange": 1
+  },
+  {
+   "name": "105mm Guns",
+   "arm": "Arty",
+   "nations": [
+    "USA"
+   ],
+   "at": 44,
+   "ap": 61,
+   "defense": 0,
+   "speed": 35,
+   "moveRange": 200,
+   "gunRange": 6
+  },
+  {
+   "name": "155mm Guns",
+   "arm": "Arty",
+   "nations": [
+    "USA"
+   ],
+   "at": 49,
+   "ap": 90,
+   "defense": 0,
+   "speed": 35,
+   "moveRange": 200,
+   "gunRange": 7
+  },
+  {
+   "name": "Supply Unit",
+   "arm": "Supply",
+   "nations": [
+    "ENG"
+   ],
+   "at": 1,
+   "ap": 1,
+   "defense": 0,
+   "speed": 80,
+   "moveRange": 3000,
+   "gunRange": 1
+  },
+  {
+   "name": "Repair Unit",
+   "arm": "Repair",
+   "nations": [
+    "ENG"
+   ],
+   "at": 1,
+   "ap": 1,
+   "defense": 0,
+   "speed": 80,
+   "moveRange": 400,
+   "gunRange": 1
+  },
+  {
+   "name": "Infantry I",
+   "arm": "Infnty",
+   "nations": [
+    "ENG"
+   ],
+   "at": 16,
+   "ap": 10,
+   "defense": 10,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 1
+  },
+  {
+   "name": "Royal Inf I",
+   "arm": "Infnty",
+   "nations": [
+    "ENG"
+   ],
+   "at": 18,
+   "ap": 20,
+   "defense": 15,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 1
+  },
+  {
+   "name": "Royal Inf II",
+   "arm": "Mech",
+   "nations": [
+    "ENG"
+   ],
+   "at": 24,
+   "ap": 20,
+   "defense": 15,
+   "speed": 80,
+   "moveRange": 360,
+   "gunRange": 1
+  },
+  {
+   "name": "Mechanized",
+   "arm": "Mech",
+   "nations": [
+    "ENG"
+   ],
+   "at": 16,
+   "ap": 15,
+   "defense": 15,
+   "speed": 80,
+   "moveRange": 400,
+   "gunRange": 1
+  },
+  {
+   "name": "Grenadier I",
+   "arm": "Armor",
+   "nations": [
+    "ENG"
+   ],
+   "at": 18,
+   "ap": 20,
+   "defense": 30,
+   "speed": 60,
+   "moveRange": 360,
+   "gunRange": 1
+  },
+  {
+   "name": "Grenadier II",
+   "arm": "Armor",
+   "nations": [
+    "ENG"
+   ],
+   "at": 26,
+   "ap": 20,
+   "defense": 35,
+   "speed": 60,
+   "moveRange": 360,
+   "gunRange": 1
+  },
+  {
+   "name": "Engineer Unit",
+   "arm": "Enginr",
+   "nations": [
+    "ENG"
+   ],
+   "at": 10,
+   "ap": 5,
+   "defense": 15,
+   "speed": 60,
+   "moveRange": 360,
+   "gunRange": 1
+  },
+  {
+   "name": "A13mk II",
+   "arm": "Tanks",
+   "nations": [
+    "ENG"
+   ],
+   "at": 35,
+   "ap": 23,
+   "defense": 9,
+   "speed": 50,
+   "moveRange": 200,
+   "gunRange": 1
+  },
+  {
+   "name": "Matilda I",
+   "arm": "Tanks",
+   "nations": [
+    "ENG"
+   ],
+   "at": 10,
+   "ap": 10,
+   "defense": 30,
+   "speed": 12,
+   "moveRange": 50,
+   "gunRange": 1
+  },
+  {
+   "name": "Matilda II",
+   "arm": "Tanks",
+   "nations": [
+    "ENG"
+   ],
+   "at": 32,
+   "ap": 23,
+   "defense": 36,
+   "speed": 24,
+   "moveRange": 112,
+   "gunRange": 1
+  },
+  {
+   "name": "Valentine",
+   "arm": "Tanks",
+   "nations": [
+    "ENG"
+   ],
+   "at": 32,
+   "ap": 23,
+   "defense": 32,
+   "speed": 24,
+   "moveRange": 148,
+   "gunRange": 1
+  },
+  {
+   "name": "Crusader I",
+   "arm": "Tanks",
+   "nations": [
+    "ENG"
+   ],
+   "at": 32,
+   "ap": 23,
+   "defense": 14,
+   "speed": 43,
+   "moveRange": 160,
+   "gunRange": 1
+  },
+  {
+   "name": "Crusader II",
+   "arm": "Tanks",
+   "nations": [
+    "ENG"
+   ],
+   "at": 32,
+   "ap": 23,
+   "defense": 16,
+   "speed": 43,
+   "moveRange": 160,
+   "gunRange": 1
+  },
+  {
+   "name": "Churchill III",
+   "arm": "Tanks",
+   "nations": [
+    "ENG"
+   ],
+   "at": 38,
+   "ap": 33,
+   "defense": 43,
+   "speed": 25,
+   "moveRange": 149,
+   "gunRange": 1
+  },
+  {
+   "name": "Churchill IV",
+   "arm": "Tanks",
+   "nations": [
+    "ENG"
+   ],
+   "at": 44,
+   "ap": 43,
+   "defense": 45,
+   "speed": 22,
+   "moveRange": 149,
+   "gunRange": 1
+  },
+  {
+   "name": "Lee",
+   "arm": "Tanks",
+   "nations": [
+    "ENG"
+   ],
+   "at": 40,
+   "ap": 43,
+   "defense": 26,
+   "speed": 40,
+   "moveRange": 203,
+   "gunRange": 1
+  },
+  {
+   "name": "Cromwell",
+   "arm": "Tanks",
+   "nations": [
+    "ENG"
+   ],
+   "at": 44,
+   "ap": 43,
+   "defense": 24,
+   "speed": 51,
+   "moveRange": 275,
+   "gunRange": 1
+  },
+  {
+   "name": "Firefly",
+   "arm": "Tanks",
+   "nations": [
+    "ENG"
+   ],
+   "at": 68,
+   "ap": 44,
+   "defense": 30,
+   "speed": 38,
+   "moveRange": 207,
+   "gunRange": 1
+  },
+  {
+   "name": "6lb Guns",
+   "arm": "Arty",
+   "nations": [
+    "ENG"
+   ],
+   "at": 32,
+   "ap": 33,
+   "defense": 15,
+   "speed": 40,
+   "moveRange": 200,
+   "gunRange": 1
+  },
+  {
+   "name": "17lb Guns",
+   "arm": "Arty",
+   "nations": [
+    "ENG"
+   ],
+   "at": 56,
+   "ap": 43,
+   "defense": 15,
+   "speed": 40,
+   "moveRange": 200,
+   "gunRange": 1
+  },
+  {
+   "name": "18lb Guns",
+   "arm": "Arty",
+   "nations": [
+    "ENG"
+   ],
+   "at": 42,
+   "ap": 44,
+   "defense": 0,
+   "speed": 35,
+   "moveRange": 200,
+   "gunRange": 6
+  },
+  {
+   "name": "25lb Guns",
+   "arm": "Arty",
+   "nations": [
+    "ENG"
+   ],
+   "at": 42,
+   "ap": 51,
+   "defense": 0,
+   "speed": 35,
+   "moveRange": 200,
+   "gunRange": 6
+  },
+  {
+   "name": "Stuart",
+   "arm": "Tanks",
+   "nations": [
+    "USA",
+    "ENG"
+   ],
+   "at": 31,
+   "ap": 21,
+   "defense": 18,
+   "speed": 58,
+   "moveRange": 111,
+   "gunRange": 1
+  },
+  {
+   "name": "Grant",
+   "arm": "Tanks",
+   "nations": [
+    "USA",
+    "ENG"
+   ],
+   "at": 36,
+   "ap": 43,
+   "defense": 25,
+   "speed": 35,
+   "moveRange": 234,
+   "gunRange": 1
+  },
+  {
+   "name": "Sherman A1",
+   "arm": "Tanks",
+   "nations": [
+    "USA",
+    "ENG"
+   ],
+   "at": 44,
+   "ap": 43,
+   "defense": 25,
+   "speed": 38,
+   "moveRange": 192,
+   "gunRange": 1
+  },
+  {
+   "name": "Sherman A1/76",
+   "arm": "Tanks",
+   "nations": [
+    "USA",
+    "ENG"
+   ],
+   "at": 62,
+   "ap": 44,
+   "defense": 25,
+   "speed": 38,
+   "moveRange": 192,
+   "gunRange": 1
+  },
+  {
+   "name": "Sherman A3",
+   "arm": "Tanks",
+   "nations": [
+    "USA",
+    "ENG"
+   ],
+   "at": 44,
+   "ap": 43,
+   "defense": 35,
+   "speed": 38,
+   "moveRange": 207,
+   "gunRange": 1
+  },
+  {
+   "name": "Sherman A3/76",
+   "arm": "Tanks",
+   "nations": [
+    "USA",
+    "ENG"
+   ],
+   "at": 62,
+   "ap": 44,
+   "defense": 35,
+   "speed": 38,
+   "moveRange": 207,
+   "gunRange": 1
+  },
+  {
+   "name": "Sherman A3/105",
+   "arm": "Tanks",
+   "nations": [
+    "USA",
+    "ENG"
+   ],
+   "at": 38,
+   "ap": 61,
+   "defense": 35,
+   "speed": 38,
+   "moveRange": 207,
+   "gunRange": 1
+  },
+  {
+   "name": "Sherman A3E8",
+   "arm": "Tanks",
+   "nations": [
+    "USA",
+    "ENG"
+   ],
+   "at": 62,
+   "ap": 44,
+   "defense": 37,
+   "speed": 38,
+   "moveRange": 207,
+   "gunRange": 1
+  },
+  {
+   "name": "Supply Unit",
+   "arm": "Supply",
+   "nations": [
+    "FRN"
+   ],
+   "at": 1,
+   "ap": 1,
+   "defense": 0,
+   "speed": 80,
+   "moveRange": 3000,
+   "gunRange": 1
+  },
+  {
+   "name": "Repair Unit",
+   "arm": "Repair",
+   "nations": [
+    "FRN"
+   ],
+   "at": 1,
+   "ap": 1,
+   "defense": 0,
+   "speed": 80,
+   "moveRange": 400,
+   "gunRange": 1
+  },
+  {
+   "name": "Infantry",
+   "arm": "Infnty",
+   "nations": [
+    "FRN"
+   ],
+   "at": 16,
+   "ap": 10,
+   "defense": 10,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 1
+  },
+  {
+   "name": "Mechanized",
+   "arm": "Mech",
+   "nations": [
+    "FRN"
+   ],
+   "at": 16,
+   "ap": 15,
+   "defense": 15,
+   "speed": 80,
+   "moveRange": 400,
+   "gunRange": 1
+  },
+  {
+   "name": "APC HalfTrack",
+   "arm": "Armor",
+   "nations": [
+    "FRN"
+   ],
+   "at": 16,
+   "ap": 15,
+   "defense": 30,
+   "speed": 60,
+   "moveRange": 300,
+   "gunRange": 1
+  },
+  {
+   "name": "Engineer Unit",
+   "arm": "Enginr",
+   "nations": [
+    "FRN"
+   ],
+   "at": 10,
+   "ap": 5,
+   "defense": 15,
+   "speed": 60,
+   "moveRange": 300,
+   "gunRange": 1
+  },
+  {
+   "name": "H35",
+   "arm": "Tanks",
+   "nations": [
+    "FRN"
+   ],
+   "at": 12,
+   "ap": 21,
+   "defense": 23,
+   "speed": 28,
+   "moveRange": 40,
+   "gunRange": 1
+  },
+  {
+   "name": "Somua S35",
+   "arm": "Tanks",
+   "nations": [
+    "FRN"
+   ],
+   "at": 39,
+   "ap": 27,
+   "defense": 23,
+   "speed": 40,
+   "moveRange": 232,
+   "gunRange": 1
+  },
+  {
+   "name": "Char B",
+   "arm": "Tanks",
+   "nations": [
+    "FRN"
+   ],
+   "at": 33,
+   "ap": 43,
+   "defense": 20,
+   "speed": 28,
+   "moveRange": 130,
+   "gunRange": 1
+  },
+  {
+   "name": "75mm Guns",
+   "arm": "Arty",
+   "nations": [
+    "FRN"
+   ],
+   "at": 34,
+   "ap": 43,
+   "defense": 15,
+   "speed": 35,
+   "moveRange": 200,
+   "gunRange": 1
+  },
+  {
+   "name": "155mm Guns",
+   "arm": "Arty",
+   "nations": [
+    "FRN"
+   ],
+   "at": 49,
+   "ap": 90,
+   "defense": 0,
+   "speed": 30,
+   "moveRange": 200,
+   "gunRange": 7
+  },
+  {
+   "name": "Supply Unit",
+   "arm": "Supply",
+   "nations": [
+    "RUS"
+   ],
+   "at": 1,
+   "ap": 1,
+   "defense": 0,
+   "speed": 80,
+   "moveRange": 3000,
+   "gunRange": 1
+  },
+  {
+   "name": "Repair Unit",
+   "arm": "Repair",
+   "nations": [
+    "RUS"
+   ],
+   "at": 1,
+   "ap": 1,
+   "defense": 0,
+   "speed": 80,
+   "moveRange": 400,
+   "gunRange": 1
+  },
+  {
+   "name": "Infantry",
+   "arm": "Infnty",
+   "nations": [
+    "RUS"
+   ],
+   "at": 18,
+   "ap": 15,
+   "defense": 15,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 1
+  },
+  {
+   "name": "Sp. Guards",
+   "arm": "Infnty",
+   "nations": [
+    "RUS"
+   ],
+   "at": 20,
+   "ap": 20,
+   "defense": 20,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 1
+  },
+  {
+   "name": "Paratroop",
+   "arm": "Infnty",
+   "nations": [
+    "RUS"
+   ],
+   "at": 16,
+   "ap": 15,
+   "defense": 20,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 1
+  },
+  {
+   "name": "Mechanized",
+   "arm": "Mech",
+   "nations": [
+    "RUS"
+   ],
+   "at": 16,
+   "ap": 15,
+   "defense": 15,
+   "speed": 80,
+   "moveRange": 400,
+   "gunRange": 1
+  },
+  {
+   "name": "APC HalfTrack",
+   "arm": "Armor",
+   "nations": [
+    "RUS"
+   ],
+   "at": 18,
+   "ap": 20,
+   "defense": 35,
+   "speed": 72,
+   "moveRange": 360,
+   "gunRange": 1
+  },
+  {
+   "name": "Engineer Unit",
+   "arm": "Enginr",
+   "nations": [
+    "RUS"
+   ],
+   "at": 10,
+   "ap": 5,
+   "defense": 15,
+   "speed": 72,
+   "moveRange": 360,
+   "gunRange": 1
+  },
+  {
+   "name": "KV1",
+   "arm": "Tanks",
+   "nations": [
+    "RUS"
+   ],
+   "at": 46,
+   "ap": 44,
+   "defense": 40,
+   "speed": 28,
+   "moveRange": 252,
+   "gunRange": 1
+  },
+  {
+   "name": "KV2",
+   "arm": "Tanks",
+   "nations": [
+    "RUS"
+   ],
+   "at": 49,
+   "ap": 88,
+   "defense": 65,
+   "speed": 26,
+   "moveRange": 205,
+   "gunRange": 1
+  },
+  {
+   "name": "KV85",
+   "arm": "Tanks",
+   "nations": [
+    "RUS"
+   ],
+   "at": 69,
+   "ap": 49,
+   "defense": 65,
+   "speed": 40,
+   "moveRange": 249,
+   "gunRange": 1
+  },
+  {
+   "name": "T34/76C",
+   "arm": "Tanks",
+   "nations": [
+    "RUS"
+   ],
+   "at": 50,
+   "ap": 44,
+   "defense": 35,
+   "speed": 50,
+   "moveRange": 445,
+   "gunRange": 1
+  },
+  {
+   "name": "T34/85",
+   "arm": "Tanks",
+   "nations": [
+    "RUS"
+   ],
+   "at": 69,
+   "ap": 49,
+   "defense": 36,
+   "speed": 50,
+   "moveRange": 432,
+   "gunRange": 1
+  },
+  {
+   "name": "JS1",
+   "arm": "Tanks",
+   "nations": [
+    "RUS"
+   ],
+   "at": 69,
+   "ap": 49,
+   "defense": 74,
+   "speed": 37,
+   "moveRange": 240,
+   "gunRange": 1
+  },
+  {
+   "name": "JS2",
+   "arm": "Tanks",
+   "nations": [
+    "RUS"
+   ],
+   "at": 82,
+   "ap": 71,
+   "defense": 74,
+   "speed": 37,
+   "moveRange": 240,
+   "gunRange": 1
+  },
+  {
+   "name": "SU76",
+   "arm": "Tanks",
+   "nations": [
+    "RUS"
+   ],
+   "at": 44,
+   "ap": 44,
+   "defense": 8,
+   "speed": 50,
+   "moveRange": 119,
+   "gunRange": 1
+  },
+  {
+   "name": "SU85",
+   "arm": "Tanks",
+   "nations": [
+    "RUS"
+   ],
+   "at": 62,
+   "ap": 49,
+   "defense": 33,
+   "speed": 54,
+   "moveRange": 295,
+   "gunRange": 1
+  },
+  {
+   "name": "SU100",
+   "arm": "Tanks",
+   "nations": [
+    "RUS"
+   ],
+   "at": 75,
+   "ap": 58,
+   "defense": 33,
+   "speed": 54,
+   "moveRange": 295,
+   "gunRange": 1
+  },
+  {
+   "name": "SU122",
+   "arm": "Tanks",
+   "nations": [
+    "RUS"
+   ],
+   "at": 74,
+   "ap": 71,
+   "defense": 33,
+   "speed": 54,
+   "moveRange": 295,
+   "gunRange": 1
+  },
+  {
+   "name": "SU152",
+   "arm": "Tanks",
+   "nations": [
+    "RUS"
+   ],
+   "at": 62,
+   "ap": 88,
+   "defense": 50,
+   "speed": 40,
+   "moveRange": 252,
+   "gunRange": 1
+  },
+  {
+   "name": "JSU122",
+   "arm": "Tanks",
+   "nations": [
+    "RUS"
+   ],
+   "at": 74,
+   "ap": 71,
+   "defense": 74,
+   "speed": 37,
+   "moveRange": 240,
+   "gunRange": 1
+  },
+  {
+   "name": "JSU152",
+   "arm": "Tanks",
+   "nations": [
+    "RUS"
+   ],
+   "at": 62,
+   "ap": 88,
+   "defense": 74,
+   "speed": 37,
+   "moveRange": 240,
+   "gunRange": 1
+  },
+  {
+   "name": "45mmPAK",
+   "arm": "Arty",
+   "nations": [
+    "RUS"
+   ],
+   "at": 26,
+   "ap": 26,
+   "defense": 15,
+   "speed": 40,
+   "moveRange": 200,
+   "gunRange": 1
+  },
+  {
+   "name": "57mmPAK",
+   "arm": "Arty",
+   "nations": [
+    "RUS"
+   ],
+   "at": 43,
+   "ap": 33,
+   "defense": 15,
+   "speed": 40,
+   "moveRange": 200,
+   "gunRange": 1
+  },
+  {
+   "name": "76mmPAK",
+   "arm": "Arty",
+   "nations": [
+    "RUS"
+   ],
+   "at": 50,
+   "ap": 44,
+   "defense": 15,
+   "speed": 40,
+   "moveRange": 200,
+   "gunRange": 1
+  },
+  {
+   "name": "85mmPAK",
+   "arm": "Arty",
+   "nations": [
+    "RUS"
+   ],
+   "at": 59,
+   "ap": 49,
+   "defense": 15,
+   "speed": 35,
+   "moveRange": 200,
+   "gunRange": 1
+  },
+  {
+   "name": "120mmMTR",
+   "arm": "Arty",
+   "nations": [
+    "RUS"
+   ],
+   "at": 38,
+   "ap": 60,
+   "defense": 15,
+   "speed": 5,
+   "moveRange": 0,
+   "gunRange": 2
+  },
+  {
+   "name": "122mm Guns",
+   "arm": "Arty",
+   "nations": [
+    "RUS"
+   ],
+   "at": 46,
+   "ap": 71,
+   "defense": 0,
+   "speed": 35,
+   "moveRange": 200,
+   "gunRange": 6
+  },
+  {
+   "name": "152mm Guns",
+   "arm": "Arty",
+   "nations": [
+    "RUS"
+   ],
+   "at": 49,
+   "ap": 88,
+   "defense": 0,
+   "speed": 35,
+   "moveRange": 200,
+   "gunRange": 7
+  },
+  {
+   "name": "Katiuchas",
+   "arm": "Arty",
+   "nations": [
+    "RUS"
+   ],
+   "at": 40,
+   "ap": 70,
+   "defense": 0,
+   "speed": 80,
+   "moveRange": 400,
+   "gunRange": 5
+  }
+ ],
+ "moveClass": {
+  "Infnty": 0,
+  "Mech": 1,
+  "Armor": 2,
+  "Tanks": 3,
+  "Arty": 4,
+  "Enginr": 3,
+  "Repair": 1,
+  "Supply": 1
+ },
+ "moveCost": {
+  "Clear": [
+   [
+    255,
+    255,
+    255,
+    255,
+    255
+   ],
+   [
+    6,
+    1,
+    1,
+    2,
+    4
+   ],
+   [
+    6,
+    1,
+    1,
+    2,
+    4
+   ],
+   [
+    6,
+    2,
+    3,
+    4,
+    5
+   ],
+   [
+    9,
+    7,
+    6,
+    6,
+    8
+   ],
+   [
+    13,
+    255,
+    255,
+    255,
+    255
+   ],
+   [
+    10,
+    14,
+    12,
+    12,
+    16
+   ],
+   [
+    8,
+    4,
+    4,
+    5,
+    7
+   ],
+   [
+    7,
+    4,
+    5,
+    7,
+    7
+   ],
+   [
+    8,
+    3,
+    4,
+    5,
+    8
+   ],
+   [
+    6,
+    1,
+    1,
+    2,
+    4
+   ]
+  ],
+  "Cloudy": [
+   [
+    255,
+    255,
+    255,
+    255,
+    255
+   ],
+   [
+    6,
+    1,
+    1,
+    2,
+    4
+   ],
+   [
+    6,
+    1,
+    1,
+    2,
+    4
+   ],
+   [
+    6,
+    2,
+    3,
+    4,
+    5
+   ],
+   [
+    9,
+    7,
+    6,
+    6,
+    8
+   ],
+   [
+    13,
+    255,
+    255,
+    255,
+    255
+   ],
+   [
+    10,
+    14,
+    12,
+    12,
+    16
+   ],
+   [
+    8,
+    4,
+    4,
+    5,
+    7
+   ],
+   [
+    7,
+    4,
+    5,
+    7,
+    7
+   ],
+   [
+    8,
+    3,
+    4,
+    5,
+    8
+   ],
+   [
+    6,
+    1,
+    1,
+    2,
+    4
+   ]
+  ],
+  "Rain": [
+   [
+    255,
+    255,
+    255,
+    255,
+    255
+   ],
+   [
+    7,
+    1,
+    2,
+    2,
+    5
+   ],
+   [
+    7,
+    1,
+    2,
+    2,
+    5
+   ],
+   [
+    7,
+    3,
+    4,
+    4,
+    6
+   ],
+   [
+    10,
+    7,
+    6,
+    6,
+    9
+   ],
+   [
+    16,
+    255,
+    255,
+    255,
+    255
+   ],
+   [
+    12,
+    20,
+    17,
+    16,
+    21
+   ],
+   [
+    10,
+    8,
+    7,
+    7,
+    11
+   ],
+   [
+    8,
+    6,
+    7,
+    8,
+    9
+   ],
+   [
+    9,
+    4,
+    5,
+    6,
+    10
+   ],
+   [
+    7,
+    1,
+    2,
+    2,
+    5
+   ]
+  ],
+  "Snow": [
+   [
+    255,
+    255,
+    255,
+    255,
+    255
+   ],
+   [
+    8,
+    3,
+    5,
+    7,
+    11
+   ],
+   [
+    8,
+    4,
+    6,
+    8,
+    11
+   ],
+   [
+    9,
+    6,
+    7,
+    8,
+    12
+   ],
+   [
+    9,
+    6,
+    7,
+    8,
+    12
+   ],
+   [
+    18,
+    255,
+    255,
+    255,
+    255
+   ],
+   [
+    14,
+    21,
+    18,
+    18,
+    22
+   ],
+   [
+    12,
+    10,
+    9,
+    9,
+    13
+   ],
+   [
+    10,
+    7,
+    8,
+    10,
+    11
+   ],
+   [
+    10,
+    12,
+    11,
+    13,
+    14
+   ],
+   [
+    8,
+    4,
+    6,
+    8,
+    11
+   ]
+  ],
+  "Fog": [
+   [
+    255,
+    255,
+    255,
+    255,
+    255
+   ],
+   [
+    6,
+    2,
+    2,
+    2,
+    4
+   ],
+   [
+    6,
+    2,
+    2,
+    2,
+    4
+   ],
+   [
+    6,
+    2,
+    3,
+    4,
+    5
+   ],
+   [
+    9,
+    7,
+    6,
+    6,
+    8
+   ],
+   [
+    13,
+    255,
+    255,
+    255,
+    255
+   ],
+   [
+    11,
+    15,
+    13,
+    13,
+    17
+   ],
+   [
+    8,
+    5,
+    5,
+    6,
+    7
+   ],
+   [
+    7,
+    5,
+    6,
+    8,
+    7
+   ],
+   [
+    8,
+    4,
+    5,
+    6,
+    8
+   ],
+   [
+    6,
+    2,
+    3,
+    3,
+    4
+   ]
+  ],
+  "Stormy": [
+   [
+    255,
+    255,
+    255,
+    255,
+    255
+   ],
+   [
+    13,
+    6,
+    6,
+    5,
+    16
+   ],
+   [
+    14,
+    7,
+    7,
+    6,
+    16
+   ],
+   [
+    14,
+    9,
+    8,
+    7,
+    17
+   ],
+   [
+    20,
+    18,
+    16,
+    15,
+    23
+   ],
+   [
+    30,
+    255,
+    255,
+    255,
+    255
+   ],
+   [
+    25,
+    30,
+    28,
+    27,
+    32
+   ],
+   [
+    17,
+    18,
+    17,
+    16,
+    22
+   ],
+   [
+    14,
+    10,
+    10,
+    12,
+    18
+   ],
+   [
+    16,
+    12,
+    11,
+    10,
+    21
+   ],
+   [
+    15,
+    9,
+    8,
+    7,
+    17
+   ]
+  ]
+ }
+}

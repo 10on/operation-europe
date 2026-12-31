@@ -1,0 +1,15 @@
+{"campaign":1,"human":["Axis"],"seed":1,"watched":true,"steps":[
+{"hour":0,"orders":[{"division":0,"kind":"attack city","x":26,"y":1}],"wait":3},
+{"hour":3,"orders":[],"wait":3},
+{"hour":6,"orders":[{"division":0,"kind":"attack unit","target":38}],"wait":3},
+{"hour":9,"orders":[{"division":0,"kind":"attack unit","target":38}],"wait":3},
+{"hour":12,"orders":[{"division":0,"kind":"attack unit","target":38}],"wait":3},
+{"hour":15,"orders":[{"division":0,"kind":"attack unit","target":38}],"wait":3},
+{"hour":18,"orders":[{"division":0,"kind":"attack unit","target":38}],"wait":3},
+{"hour":21,"orders":[{"division":0,"kind":"attack unit","target":38}],"wait":3},
+{"hour":24,"orders":[{"division":0,"kind":"attack unit","target":38}],"wait":3},
+{"hour":27,"orders":[{"division":0,"kind":"attack unit","target":33}],"wait":3},
+{"hour":30,"orders":[{"division":0,"kind":"attack unit","target":33}],"wait":3},
+{"hour":33,"orders":[{"division":0,"kind":"attack unit","target":33}],"wait":3},
+{"hour":36,"orders":[{"division":0,"kind":"attack unit","target":33}],"wait":3}
+]}

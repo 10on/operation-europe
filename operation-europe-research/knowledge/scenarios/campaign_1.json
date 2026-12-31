@@ -1,0 +1,3520 @@
+{
+ "campaign": 1,
+ "title": "Invasion of France",
+ "start": "1940-05-10",
+ "last_day": "1940-06-22",
+ "status": {
+  "date, map, cities, edges, stocks, income": "confirmed: read by the game code repeated in Unicorn and in the running game (SUPPLY-91, REINF-93, STRAT-86)",
+  "divisions, battalions, officers": "confirmed: record layout, docs/SCEDATA_FORMAT.md, COMMANDERS.md; the names of the officers' abilities are observed",
+  "map codes": "confirmed: docs/TERRAIN.md",
+  "nations, attacker, availability, air, paratroops": "confirmed: read by the code repeated in scripts/strategic_ai.py and supply_model.py (DS:0x13E, 0x140, 0x15C, side record +0xC..+0x16)",
+  "scale, first_move_cost": "confirmed: docs/TERRAIN.md (DS:0x49, DS:0x76)",
+  "events": "confirmed: table DS:0x7494 and 1e57:0296, effects repeated in the running game (STRAT-86)",
+  "victory": "confirmed: 1977:0296 on forced states in the running game, the answer and the final screens (STRAT-86)",
+  "briefing": "observed: text blocks of scedata, compared by reading"
+ },
+ "source": {
+  "scedata": {
+   "record": 1,
+   "file_offset": 17743
+  },
+  "map": {
+   "file": "mapinf.dat",
+   "region": 0,
+   "file_offset": 0
+  },
+  "sha256": {
+   "main.exe": "0b33be2fd37b965e5b92d1881f34226c1608eff6d0358787a7cb5049f218e9df",
+   "scedata": "a213bdfb541780259bdf789b514896fa4f1278c826f789206bbb0d17d1355936",
+   "mapinf.dat": "4c727005dbd92bddf526ad3c26823d799b112fc3a4f4e5ea69c551d3b932279f"
+  }
+ },
+ "victory": {
+  "places": {
+   "winner": "Axis",
+   "any_of": [
+    [
+     {
+      "index": 9,
+      "name": "Sedan"
+     },
+     {
+      "index": 0,
+      "name": "San Michel"
+     }
+    ],
+    [
+     {
+      "index": 9,
+      "name": "Sedan"
+     },
+     {
+      "index": 1,
+      "name": "Rethel"
+     }
+    ]
+   ],
+   "rule": "all cities of one list",
+   "moment": "at once, checked after every turn of a division"
+  },
+  "time": {
+   "winner": "Allies",
+   "moment": "00:00 of the last day, before any division moves on it; stronger than places"
+  },
+  "commander": "a side loses when its Army Commander dies, only if a player leads the side",
+  "armies": "a side loses when it has no army on the map",
+  "briefing": "The briefing agrees with the code."
+ },
+ "sides": {
+  "Axis": {
+   "store": {
+    "ammunition": 60000,
+    "fuel": 60000,
+    "food": 60000
+   },
+   "air": {
+    "combat": 150,
+    "transport": 100,
+    "percent": 80
+   },
+   "paratroops": 5994,
+   "daily_income_div_10": {
+    "ammunition": 2000,
+    "fuel": 2000,
+    "food": 2000
+   },
+   "edges": [
+    "east",
+    "north-east"
+   ],
+   "headquarters_allows": {
+    "supplies": 1,
+    "battalion": 1,
+    "regiment": 1
+   },
+   "headquarters_generosity": {
+    "supplies": 50,
+    "units": 40
+   }
+  },
+  "Allies": {
+   "store": {
+    "ammunition": 40000,
+    "fuel": 40000,
+    "food": 40000
+   },
+   "air": {
+    "combat": 100,
+    "transport": 100,
+    "percent": 20
+   },
+   "paratroops": 0,
+   "daily_income_div_10": {
+    "ammunition": 1000,
+    "fuel": 1000,
+    "food": 1000
+   },
+   "edges": [
+    "south-west",
+    "south",
+    "west",
+    "north-west"
+   ],
+   "headquarters_allows": {
+    "supplies": 1,
+    "battalion": 1,
+    "regiment": 1
+   },
+   "headquarters_generosity": {
+    "supplies": 20,
+    "units": 40
+   }
+  }
+ },
+ "weather": {
+  "start": "Clear",
+  "next_percent": {
+   "March-May": {
+    "Clear": [
+     62,
+     31,
+     5,
+     0,
+     2,
+     0
+    ],
+    "Cloudy": [
+     29,
+     50,
+     19,
+     0,
+     1,
+     1
+    ],
+    "Rain": [
+     18,
+     34,
+     35,
+     0,
+     6,
+     7
+    ],
+    "Snow": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Fog": [
+     52,
+     32,
+     12,
+     0,
+     4,
+     0
+    ],
+    "Stormy": [
+     0,
+     40,
+     48,
+     0,
+     0,
+     12
+    ]
+   },
+   "June-August": {
+    "Clear": [
+     58,
+     25,
+     7,
+     0,
+     10,
+     0
+    ],
+    "Cloudy": [
+     27,
+     38,
+     29,
+     0,
+     3,
+     3
+    ],
+    "Rain": [
+     8,
+     13,
+     59,
+     0,
+     11,
+     9
+    ],
+    "Snow": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Fog": [
+     44,
+     23,
+     18,
+     0,
+     15,
+     0
+    ],
+    "Stormy": [
+     0,
+     23,
+     54,
+     0,
+     0,
+     23
+    ]
+   },
+   "September-November": {
+    "Clear": [
+     56,
+     33,
+     7,
+     0,
+     4,
+     0
+    ],
+    "Cloudy": [
+     24,
+     48,
+     25,
+     0,
+     1,
+     2
+    ],
+    "Rain": [
+     13,
+     30,
+     41,
+     0,
+     7,
+     9
+    ],
+    "Snow": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Fog": [
+     44,
+     33,
+     17,
+     0,
+     6,
+     0
+    ],
+    "Stormy": [
+     0,
+     32,
+     53,
+     0,
+     0,
+     15
+    ]
+   },
+   "December-February": {
+    "Clear": [
+     53,
+     40,
+     4,
+     1,
+     2,
+     0
+    ],
+    "Cloudy": [
+     21,
+     54,
+     15,
+     8,
+     1,
+     1
+    ],
+    "Rain": [
+     13,
+     38,
+     28,
+     13,
+     5,
+     3
+    ],
+    "Snow": [
+     12,
+     58,
+     13,
+     14,
+     0,
+     3
+    ],
+    "Fog": [
+     44,
+     41,
+     11,
+     0,
+     4,
+     0
+    ],
+    "Stormy": [
+     0,
+     52,
+     31,
+     10,
+     0,
+     7
+    ]
+   }
+  }
+ },
+ "nations": [
+  [
+   "GER"
+  ],
+  [
+   "FRN"
+  ]
+ ],
+ "attacker": "Axis",
+ "availability": [
+  75,
+  55,
+  99,
+  0,
+  0,
+  15,
+  0,
+  86,
+  52,
+  0,
+  0,
+  35,
+  63,
+  75,
+  52,
+  48,
+  33,
+  0,
+  0,
+  0,
+  0,
+  28,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  62,
+  54,
+  42,
+  0,
+  30,
+  22,
+  15,
+  12,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  63,
+  42,
+  65,
+  32,
+  24,
+  30,
+  27,
+  24,
+  18,
+  34,
+  8,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "scale": 2,
+ "first_move_cost": [
+  [
+   255,
+   255,
+   255,
+   255,
+   255
+  ],
+  [
+   5,
+   1,
+   2,
+   2,
+   4
+  ],
+  [
+   5,
+   1,
+   2,
+   2,
+   3
+  ],
+  [
+   6,
+   2,
+   3,
+   4,
+   5
+  ],
+  [
+   8,
+   7,
+   5,
+   5,
+   6
+  ],
+  [
+   9,
+   255,
+   255,
+   255,
+   255
+  ],
+  [
+   8,
+   15,
+   10,
+   12,
+   15
+  ],
+  [
+   8,
+   6,
+   5,
+   4,
+   6
+  ],
+  [
+   6,
+   5,
+   4,
+   4,
+   5
+  ],
+  [
+   7,
+   2,
+   3,
+   4,
+   6
+  ],
+  [
+   5,
+   1,
+   2,
+   2,
+   3
+  ]
+ ],
+ "cities": [
+  {
+   "index": 0,
+   "name": "San Michel",
+   "x": 1,
+   "y": 14,
+   "owner": "Allies",
+   "size": 4,
+   "ammunition": 20000,
+   "fuel": 20000,
+   "food": 50000,
+   "endurance": [
+    50,
+    50
+   ],
+   "garrison": [
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 1536
+    },
+    {
+     "type": 123,
+     "name": "H35",
+     "arm": "Tanks",
+     "number": 54
+    },
+    {
+     "type": 126,
+     "name": "75mm Guns",
+     "arm": "Arty",
+     "number": 86
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "name": "Rethel",
+   "x": 10,
+   "y": 33,
+   "owner": "Allies",
+   "size": 4,
+   "ammunition": 20000,
+   "fuel": 20000,
+   "food": 40000,
+   "endurance": [
+    50,
+    50
+   ],
+   "garrison": [
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 912
+    },
+    {
+     "type": 124,
+     "name": "Somua S35",
+     "arm": "Tanks",
+     "number": 56
+    },
+    {
+     "type": 126,
+     "name": "75mm Guns",
+     "arm": "Arty",
+     "number": 64
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "name": "Rocroi",
+   "x": 13,
+   "y": 13,
+   "owner": "Allies",
+   "size": 2,
+   "ammunition": 0,
+   "fuel": 0,
+   "food": 25000,
+   "endurance": [
+    10,
+    10
+   ],
+   "garrison": []
+  },
+  {
+   "index": 3,
+   "name": "Attigny",
+   "x": 15,
+   "y": 36,
+   "owner": "Allies",
+   "size": 1,
+   "ammunition": 0,
+   "fuel": 0,
+   "food": 25000,
+   "endurance": [
+    10,
+    10
+   ],
+   "garrison": []
+  },
+  {
+   "index": 4,
+   "name": "Vouziers",
+   "x": 21,
+   "y": 39,
+   "owner": "Allies",
+   "size": 0,
+   "ammunition": 0,
+   "fuel": 0,
+   "food": 35000,
+   "endurance": [
+    20,
+    20
+   ],
+   "garrison": []
+  },
+  {
+   "index": 5,
+   "name": "Villers",
+   "x": 22,
+   "y": 3,
+   "owner": "Allies",
+   "size": 2,
+   "ammunition": 20000,
+   "fuel": 10000,
+   "food": 45000,
+   "endurance": [
+    30,
+    30
+   ],
+   "garrison": [
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 884
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "name": "Montherme",
+   "x": 22,
+   "y": 17,
+   "owner": "Allies",
+   "size": 1,
+   "ammunition": 15000,
+   "fuel": 0,
+   "food": 25000,
+   "endurance": [
+    30,
+    30
+   ],
+   "garrison": [
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 568
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "name": "Mezieres",
+   "x": 22,
+   "y": 24,
+   "owner": "Allies",
+   "size": 3,
+   "ammunition": 0,
+   "fuel": 0,
+   "food": 15000,
+   "endurance": [
+    30,
+    30
+   ],
+   "garrison": []
+  },
+  {
+   "index": 8,
+   "name": "Givet",
+   "x": 26,
+   "y": 1,
+   "owner": "Allies",
+   "size": 3,
+   "ammunition": 20000,
+   "fuel": 5000,
+   "food": 30000,
+   "endurance": [
+    50,
+    50
+   ],
+   "garrison": [
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 1689
+    },
+    {
+     "type": 126,
+     "name": "75mm Guns",
+     "arm": "Arty",
+     "number": 63
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "name": "Sedan",
+   "x": 29,
+   "y": 24,
+   "owner": "Allies",
+   "size": 4,
+   "ammunition": 20000,
+   "fuel": 40000,
+   "food": 55000,
+   "endurance": [
+    70,
+    70
+   ],
+   "garrison": [
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 1597
+    },
+    {
+     "type": 123,
+     "name": "H35",
+     "arm": "Tanks",
+     "number": 54
+    },
+    {
+     "type": 127,
+     "name": "155mm Guns",
+     "arm": "Arty",
+     "number": 13
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "name": "Bouillon",
+   "x": 31,
+   "y": 19,
+   "owner": "Allies",
+   "size": 3,
+   "ammunition": 15000,
+   "fuel": 0,
+   "food": 25000,
+   "endurance": [
+    50,
+    50
+   ],
+   "garrison": [
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 1509
+    }
+   ]
+  }
+ ],
+ "divisions": [
+  {
+   "side": "Axis",
+   "army": 1,
+   "number": 1,
+   "headquarters": true,
+   "arrives_later": false,
+   "x": 35,
+   "y": 1,
+   "stock": {
+    "ammunition": 7520,
+    "fuel": 4275,
+    "food": 4515
+   },
+   "battalions": [
+    {
+     "type": 21,
+     "name": "Pzkpfw IVD",
+     "arm": "Tanks",
+     "number": 64,
+     "morale": 69,
+     "experience": 70,
+     "fatigue": 0
+    },
+    {
+     "type": 16,
+     "name": "Pzkpfw IIID",
+     "arm": "Tanks",
+     "number": 67,
+     "morale": 62,
+     "experience": 78,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 83,
+     "morale": 67,
+     "experience": 69,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 87,
+     "morale": 68,
+     "experience": 73,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 1,
+   "number": 2,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 30,
+   "y": 2,
+   "stock": {
+    "ammunition": 7950,
+    "fuel": 3120,
+    "food": 4770
+   },
+   "battalions": [
+    {
+     "type": 15,
+     "name": "Pzkpfw 38t",
+     "arm": "Tanks",
+     "number": 69,
+     "morale": 62,
+     "experience": 77,
+     "fatigue": 0
+    },
+    {
+     "type": 13,
+     "name": "Pzkpfw II",
+     "arm": "Tanks",
+     "number": 85,
+     "morale": 66,
+     "experience": 67,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 84,
+     "morale": 80,
+     "experience": 75,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 80,
+     "morale": 72,
+     "experience": 80,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 1,
+   "number": 3,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 30,
+   "y": 4,
+   "stock": {
+    "ammunition": 7375,
+    "fuel": 3400,
+    "food": 4425
+   },
+   "battalions": [
+    {
+     "type": 16,
+     "name": "Pzkpfw IIID",
+     "arm": "Tanks",
+     "number": 64,
+     "morale": 63,
+     "experience": 67,
+     "fatigue": 0
+    },
+    {
+     "type": 15,
+     "name": "Pzkpfw 38t",
+     "arm": "Tanks",
+     "number": 67,
+     "morale": 75,
+     "experience": 62,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 83,
+     "morale": 68,
+     "experience": 79,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 81,
+     "morale": 74,
+     "experience": 73,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 1,
+   "number": 4,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 33,
+   "y": 2,
+   "stock": {
+    "ammunition": 8000,
+    "fuel": 3459,
+    "food": 4800
+   },
+   "battalions": [
+    {
+     "type": 16,
+     "name": "Pzkpfw IIID",
+     "arm": "Tanks",
+     "number": 65,
+     "morale": 63,
+     "experience": 67,
+     "fatigue": 0
+    },
+    {
+     "type": 12,
+     "name": "Pzkpfw I",
+     "arm": "Tanks",
+     "number": 87,
+     "morale": 78,
+     "experience": 72,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 86,
+     "morale": 74,
+     "experience": 69,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 82,
+     "morale": 64,
+     "experience": 79,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 1,
+   "number": 5,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 31,
+   "y": 3,
+   "stock": {
+    "ammunition": 7660,
+    "fuel": 140,
+    "food": 7520
+   },
+   "battalions": [
+    {
+     "type": 53,
+     "name": "150mm Guns",
+     "arm": "Arty",
+     "number": 14,
+     "morale": 69,
+     "experience": 65,
+     "fatigue": 0
+    },
+    {
+     "type": 2,
+     "name": "Infantry I",
+     "arm": "Infnty",
+     "number": 725,
+     "morale": 65,
+     "experience": 79,
+     "fatigue": 0
+    },
+    {
+     "type": 2,
+     "name": "Infantry I",
+     "arm": "Infnty",
+     "number": 737,
+     "morale": 73,
+     "experience": 80,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 1,
+   "number": 7,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 36,
+   "y": 2,
+   "stock": {
+    "ammunition": 795,
+    "fuel": 530,
+    "food": 795
+   },
+   "battalions": [
+    {
+     "type": 11,
+     "name": "Engineer Unit",
+     "arm": "Enginr",
+     "number": 53,
+     "morale": 76,
+     "experience": 72,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 1,
+   "number": 8,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 34,
+   "y": 3,
+   "stock": {
+    "ammunition": 30540,
+    "fuel": 29510,
+    "food": 30540
+   },
+   "battalions": [
+    {
+     "type": 0,
+     "name": "Supply Unit",
+     "arm": "Supply",
+     "number": 93,
+     "morale": 71,
+     "experience": 64,
+     "fatigue": 0
+    },
+    {
+     "type": 0,
+     "name": "Supply Unit",
+     "arm": "Supply",
+     "number": 90,
+     "morale": 71,
+     "experience": 71,
+     "fatigue": 0
+    },
+    {
+     "type": 1,
+     "name": "Repair Unit",
+     "arm": "Repair",
+     "number": 52,
+     "morale": 61,
+     "experience": 76,
+     "fatigue": 0
+    },
+    {
+     "type": 1,
+     "name": "Repair Unit",
+     "arm": "Repair",
+     "number": 51,
+     "morale": 60,
+     "experience": 72,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 2,
+   "number": 1,
+   "headquarters": true,
+   "arrives_later": false,
+   "x": 35,
+   "y": 6,
+   "stock": {
+    "ammunition": 7425,
+    "fuel": 2970,
+    "food": 6975
+   },
+   "battalions": [
+    {
+     "type": 7,
+     "name": "Mechanized",
+     "arm": "Mech",
+     "number": 84,
+     "morale": 65,
+     "experience": 66,
+     "fatigue": 0
+    },
+    {
+     "type": 7,
+     "name": "Mechanized",
+     "arm": "Mech",
+     "number": 83,
+     "morale": 69,
+     "experience": 79,
+     "fatigue": 0
+    },
+    {
+     "type": 7,
+     "name": "Mechanized",
+     "arm": "Mech",
+     "number": 80,
+     "morale": 71,
+     "experience": 79,
+     "fatigue": 0
+    },
+    {
+     "type": 47,
+     "name": "37mmPAK",
+     "arm": "Arty",
+     "number": 50,
+     "morale": 70,
+     "experience": 73,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 2,
+   "number": 2,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 33,
+   "y": 7,
+   "stock": {
+    "ammunition": 7625,
+    "fuel": 3050,
+    "food": 7065
+   },
+   "battalions": [
+    {
+     "type": 7,
+     "name": "Mechanized",
+     "arm": "Mech",
+     "number": 83,
+     "morale": 69,
+     "experience": 79,
+     "fatigue": 0
+    },
+    {
+     "type": 7,
+     "name": "Mechanized",
+     "arm": "Mech",
+     "number": 84,
+     "morale": 74,
+     "experience": 72,
+     "fatigue": 0
+    },
+    {
+     "type": 7,
+     "name": "Mechanized",
+     "arm": "Mech",
+     "number": 82,
+     "morale": 65,
+     "experience": 68,
+     "fatigue": 0
+    },
+    {
+     "type": 47,
+     "name": "37mmPAK",
+     "arm": "Arty",
+     "number": 56,
+     "morale": 69,
+     "experience": 74,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 2,
+   "number": 5,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 34,
+   "y": 6,
+   "stock": {
+    "ammunition": 7495,
+    "fuel": 250,
+    "food": 7745
+   },
+   "battalions": [
+    {
+     "type": 51,
+     "name": "105mm Guns",
+     "arm": "Arty",
+     "number": 25,
+     "morale": 77,
+     "experience": 80,
+     "fatigue": 0
+    },
+    {
+     "type": 2,
+     "name": "Infantry I",
+     "arm": "Infnty",
+     "number": 753,
+     "morale": 75,
+     "experience": 80,
+     "fatigue": 0
+    },
+    {
+     "type": 2,
+     "name": "Infantry I",
+     "arm": "Infnty",
+     "number": 721,
+     "morale": 69,
+     "experience": 70,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 2,
+   "number": 7,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 35,
+   "y": 7,
+   "stock": {
+    "ammunition": 795,
+    "fuel": 530,
+    "food": 795
+   },
+   "battalions": [
+    {
+     "type": 11,
+     "name": "Engineer Unit",
+     "arm": "Enginr",
+     "number": 53,
+     "morale": 73,
+     "experience": 62,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 2,
+   "number": 8,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 37,
+   "y": 6,
+   "stock": {
+    "ammunition": 30600,
+    "fuel": 29550,
+    "food": 30600
+   },
+   "battalions": [
+    {
+     "type": 0,
+     "name": "Supply Unit",
+     "arm": "Supply",
+     "number": 92,
+     "morale": 73,
+     "experience": 78,
+     "fatigue": 0
+    },
+    {
+     "type": 0,
+     "name": "Supply Unit",
+     "arm": "Supply",
+     "number": 91,
+     "morale": 71,
+     "experience": 72,
+     "fatigue": 0
+    },
+    {
+     "type": 1,
+     "name": "Repair Unit",
+     "arm": "Repair",
+     "number": 56,
+     "morale": 70,
+     "experience": 60,
+     "fatigue": 0
+    },
+    {
+     "type": 1,
+     "name": "Repair Unit",
+     "arm": "Repair",
+     "number": 49,
+     "morale": 73,
+     "experience": 79,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 3,
+   "number": 1,
+   "headquarters": true,
+   "arrives_later": false,
+   "x": 36,
+   "y": 9,
+   "stock": {
+    "ammunition": 7525,
+    "fuel": 4296,
+    "food": 4515
+   },
+   "battalions": [
+    {
+     "type": 21,
+     "name": "Pzkpfw IVD",
+     "arm": "Tanks",
+     "number": 65,
+     "morale": 77,
+     "experience": 74,
+     "fatigue": 0
+    },
+    {
+     "type": 16,
+     "name": "Pzkpfw IIID",
+     "arm": "Tanks",
+     "number": 68,
+     "morale": 60,
+     "experience": 72,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 83,
+     "morale": 62,
+     "experience": 63,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 85,
+     "morale": 73,
+     "experience": 71,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 3,
+   "number": 2,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 33,
+   "y": 12,
+   "stock": {
+    "ammunition": 7575,
+    "fuel": 3259,
+    "food": 4545
+   },
+   "battalions": [
+    {
+     "type": 16,
+     "name": "Pzkpfw IIID",
+     "arm": "Tanks",
+     "number": 67,
+     "morale": 61,
+     "experience": 67,
+     "fatigue": 0
+    },
+    {
+     "type": 14,
+     "name": "Pzkpfw 35t",
+     "arm": "Tanks",
+     "number": 69,
+     "morale": 69,
+     "experience": 63,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 83,
+     "morale": 68,
+     "experience": 68,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 84,
+     "morale": 70,
+     "experience": 80,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 3,
+   "number": 3,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 34,
+   "y": 14,
+   "stock": {
+    "ammunition": 7925,
+    "fuel": 3107,
+    "food": 4755
+   },
+   "battalions": [
+    {
+     "type": 15,
+     "name": "Pzkpfw 38t",
+     "arm": "Tanks",
+     "number": 66,
+     "morale": 71,
+     "experience": 69,
+     "fatigue": 0
+    },
+    {
+     "type": 13,
+     "name": "Pzkpfw II",
+     "arm": "Tanks",
+     "number": 86,
+     "morale": 65,
+     "experience": 76,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 82,
+     "morale": 67,
+     "experience": 70,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 83,
+     "morale": 68,
+     "experience": 74,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 3,
+   "number": 4,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 32,
+   "y": 11,
+   "stock": {
+    "ammunition": 7550,
+    "fuel": 2912,
+    "food": 4530
+   },
+   "battalions": [
+    {
+     "type": 15,
+     "name": "Pzkpfw 38t",
+     "arm": "Tanks",
+     "number": 64,
+     "morale": 68,
+     "experience": 63,
+     "fatigue": 0
+    },
+    {
+     "type": 14,
+     "name": "Pzkpfw 35t",
+     "arm": "Tanks",
+     "number": 69,
+     "morale": 62,
+     "experience": 70,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 86,
+     "morale": 69,
+     "experience": 64,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 83,
+     "morale": 65,
+     "experience": 70,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 3,
+   "number": 5,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 34,
+   "y": 13,
+   "stock": {
+    "ammunition": 7880,
+    "fuel": 170,
+    "food": 7710
+   },
+   "battalions": [
+    {
+     "type": 53,
+     "name": "150mm Guns",
+     "arm": "Arty",
+     "number": 17,
+     "morale": 69,
+     "experience": 69,
+     "fatigue": 0
+    },
+    {
+     "type": 2,
+     "name": "Infantry I",
+     "arm": "Infnty",
+     "number": 768,
+     "morale": 70,
+     "experience": 64,
+     "fatigue": 0
+    },
+    {
+     "type": 2,
+     "name": "Infantry I",
+     "arm": "Infnty",
+     "number": 723,
+     "morale": 71,
+     "experience": 75,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 3,
+   "number": 7,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 35,
+   "y": 11,
+   "stock": {
+    "ammunition": 840,
+    "fuel": 560,
+    "food": 840
+   },
+   "battalions": [
+    {
+     "type": 11,
+     "name": "Engineer Unit",
+     "arm": "Enginr",
+     "number": 56,
+     "morale": 70,
+     "experience": 72,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 3,
+   "number": 8,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 35,
+   "y": 10,
+   "stock": {
+    "ammunition": 32130,
+    "fuel": 31070,
+    "food": 32130
+   },
+   "battalions": [
+    {
+     "type": 0,
+     "name": "Supply Unit",
+     "arm": "Supply",
+     "number": 97,
+     "morale": 64,
+     "experience": 72,
+     "fatigue": 0
+    },
+    {
+     "type": 0,
+     "name": "Supply Unit",
+     "arm": "Supply",
+     "number": 96,
+     "morale": 65,
+     "experience": 69,
+     "fatigue": 0
+    },
+    {
+     "type": 1,
+     "name": "Repair Unit",
+     "arm": "Repair",
+     "number": 53,
+     "morale": 62,
+     "experience": 64,
+     "fatigue": 0
+    },
+    {
+     "type": 1,
+     "name": "Repair Unit",
+     "arm": "Repair",
+     "number": 53,
+     "morale": 71,
+     "experience": 68,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 4,
+   "number": 1,
+   "headquarters": true,
+   "arrives_later": false,
+   "x": 38,
+   "y": 13,
+   "stock": {
+    "ammunition": 7500,
+    "fuel": 3696,
+    "food": 4500
+   },
+   "battalions": [
+    {
+     "type": 21,
+     "name": "Pzkpfw IVD",
+     "arm": "Tanks",
+     "number": 64,
+     "morale": 61,
+     "experience": 75,
+     "fatigue": 0
+    },
+    {
+     "type": 14,
+     "name": "Pzkpfw 35t",
+     "arm": "Tanks",
+     "number": 67,
+     "morale": 71,
+     "experience": 73,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 87,
+     "morale": 79,
+     "experience": 64,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 82,
+     "morale": 62,
+     "experience": 79,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 4,
+   "number": 2,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 37,
+   "y": 15,
+   "stock": {
+    "ammunition": 8075,
+    "fuel": 3391,
+    "food": 4845
+   },
+   "battalions": [
+    {
+     "type": 16,
+     "name": "Pzkpfw IIID",
+     "arm": "Tanks",
+     "number": 65,
+     "morale": 68,
+     "experience": 78,
+     "fatigue": 0
+    },
+    {
+     "type": 13,
+     "name": "Pzkpfw II",
+     "arm": "Tanks",
+     "number": 86,
+     "morale": 77,
+     "experience": 61,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 88,
+     "morale": 72,
+     "experience": 68,
+     "fatigue": 0
+    },
+    {
+     "type": 8,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 84,
+     "morale": 62,
+     "experience": 73,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 4,
+   "number": 5,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 38,
+   "y": 14,
+   "stock": {
+    "ammunition": 8080,
+    "fuel": 250,
+    "food": 7830
+   },
+   "battalions": [
+    {
+     "type": 52,
+     "name": "128mm Guns",
+     "arm": "Arty",
+     "number": 25,
+     "morale": 72,
+     "experience": 80,
+     "fatigue": 0
+    },
+    {
+     "type": 2,
+     "name": "Infantry I",
+     "arm": "Infnty",
+     "number": 768,
+     "morale": 68,
+     "experience": 69,
+     "fatigue": 0
+    },
+    {
+     "type": 2,
+     "name": "Infantry I",
+     "arm": "Infnty",
+     "number": 723,
+     "morale": 69,
+     "experience": 72,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 4,
+   "number": 7,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 37,
+   "y": 13,
+   "stock": {
+    "ammunition": 840,
+    "fuel": 560,
+    "food": 840
+   },
+   "battalions": [
+    {
+     "type": 11,
+     "name": "Engineer Unit",
+     "arm": "Enginr",
+     "number": 56,
+     "morale": 63,
+     "experience": 70,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Axis",
+   "army": 4,
+   "number": 8,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 38,
+   "y": 11,
+   "stock": {
+    "ammunition": 31710,
+    "fuel": 30590,
+    "food": 31710
+   },
+   "battalions": [
+    {
+     "type": 0,
+     "name": "Supply Unit",
+     "arm": "Supply",
+     "number": 93,
+     "morale": 61,
+     "experience": 70,
+     "fatigue": 0
+    },
+    {
+     "type": 0,
+     "name": "Supply Unit",
+     "arm": "Supply",
+     "number": 96,
+     "morale": 71,
+     "experience": 68,
+     "fatigue": 0
+    },
+    {
+     "type": 1,
+     "name": "Repair Unit",
+     "arm": "Repair",
+     "number": 57,
+     "morale": 69,
+     "experience": 72,
+     "fatigue": 0
+    },
+    {
+     "type": 1,
+     "name": "Repair Unit",
+     "arm": "Repair",
+     "number": 55,
+     "morale": 64,
+     "experience": 71,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 1,
+   "number": 1,
+   "headquarters": true,
+   "arrives_later": false,
+   "x": 22,
+   "y": 3,
+   "stock": {
+    "ammunition": 8230,
+    "fuel": 1160,
+    "food": 7700
+   },
+   "battalions": [
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 529,
+     "morale": 57,
+     "experience": 69,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 537,
+     "morale": 52,
+     "experience": 58,
+     "fatigue": 0
+    },
+    {
+     "type": 120,
+     "name": "Mechanized",
+     "arm": "Mech",
+     "number": 63,
+     "morale": 48,
+     "experience": 59,
+     "fatigue": 0
+    },
+    {
+     "type": 126,
+     "name": "75mm Guns",
+     "arm": "Arty",
+     "number": 53,
+     "morale": 53,
+     "experience": 57,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 1,
+   "number": 2,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 26,
+   "y": 1,
+   "stock": {
+    "ammunition": 8405,
+    "fuel": 1220,
+    "food": 7855
+   },
+   "battalions": [
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 563,
+     "morale": 53,
+     "experience": 71,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 508,
+     "morale": 52,
+     "experience": 57,
+     "fatigue": 0
+    },
+    {
+     "type": 120,
+     "name": "Mechanized",
+     "arm": "Mech",
+     "number": 67,
+     "morale": 56,
+     "experience": 67,
+     "fatigue": 0
+    },
+    {
+     "type": 126,
+     "name": "75mm Guns",
+     "arm": "Arty",
+     "number": 55,
+     "morale": 51,
+     "experience": 56,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 1,
+   "number": 5,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 24,
+   "y": 1,
+   "stock": {
+    "ammunition": 5735,
+    "fuel": 170,
+    "food": 5565
+   },
+   "battalions": [
+    {
+     "type": 127,
+     "name": "155mm Guns",
+     "arm": "Arty",
+     "number": 17,
+     "morale": 58,
+     "experience": 52,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 539,
+     "morale": 50,
+     "experience": 48,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 523,
+     "morale": 61,
+     "experience": 50,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 1,
+   "number": 7,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 23,
+   "y": 2,
+   "stock": {
+    "ammunition": 795,
+    "fuel": 530,
+    "food": 795
+   },
+   "battalions": [
+    {
+     "type": 122,
+     "name": "Engineer Unit",
+     "arm": "Enginr",
+     "number": 53,
+     "morale": 63,
+     "experience": 71,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 1,
+   "number": 8,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 21,
+   "y": 4,
+   "stock": {
+    "ammunition": 32220,
+    "fuel": 31130,
+    "food": 32220
+   },
+   "battalions": [
+    {
+     "type": 117,
+     "name": "Supply Unit",
+     "arm": "Supply",
+     "number": 94,
+     "morale": 62,
+     "experience": 63,
+     "fatigue": 0
+    },
+    {
+     "type": 117,
+     "name": "Supply Unit",
+     "arm": "Supply",
+     "number": 99,
+     "morale": 64,
+     "experience": 72,
+     "fatigue": 0
+    },
+    {
+     "type": 118,
+     "name": "Repair Unit",
+     "arm": "Repair",
+     "number": 53,
+     "morale": 70,
+     "experience": 69,
+     "fatigue": 0
+    },
+    {
+     "type": 118,
+     "name": "Repair Unit",
+     "arm": "Repair",
+     "number": 56,
+     "morale": 59,
+     "experience": 50,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 2,
+   "number": 1,
+   "headquarters": true,
+   "arrives_later": false,
+   "x": 4,
+   "y": 12,
+   "stock": {
+    "ammunition": 8235,
+    "fuel": 1170,
+    "food": 7715
+   },
+   "battalions": [
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 543,
+     "morale": 62,
+     "experience": 70,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 519,
+     "morale": 58,
+     "experience": 61,
+     "fatigue": 0
+    },
+    {
+     "type": 120,
+     "name": "Mechanized",
+     "arm": "Mech",
+     "number": 65,
+     "morale": 53,
+     "experience": 62,
+     "fatigue": 0
+    },
+    {
+     "type": 126,
+     "name": "75mm Guns",
+     "arm": "Arty",
+     "number": 52,
+     "morale": 58,
+     "experience": 53,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 2,
+   "number": 2,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 16,
+   "y": 12,
+   "stock": {
+    "ammunition": 8480,
+    "fuel": 1200,
+    "food": 7940
+   },
+   "battalions": [
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 564,
+     "morale": 48,
+     "experience": 53,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 532,
+     "morale": 52,
+     "experience": 69,
+     "fatigue": 0
+    },
+    {
+     "type": 120,
+     "name": "Mechanized",
+     "arm": "Mech",
+     "number": 66,
+     "morale": 46,
+     "experience": 62,
+     "fatigue": 0
+    },
+    {
+     "type": 126,
+     "name": "75mm Guns",
+     "arm": "Arty",
+     "number": 54,
+     "morale": 49,
+     "experience": 53,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 2,
+   "number": 5,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 14,
+   "y": 13,
+   "stock": {
+    "ammunition": 5445,
+    "fuel": 130,
+    "food": 5315
+   },
+   "battalions": [
+    {
+     "type": 127,
+     "name": "155mm Guns",
+     "arm": "Arty",
+     "number": 13,
+     "morale": 53,
+     "experience": 63,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 523,
+     "morale": 55,
+     "experience": 51,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 501,
+     "morale": 59,
+     "experience": 72,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 2,
+   "number": 6,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 3,
+   "y": 13,
+   "stock": {
+    "ammunition": 5680,
+    "fuel": 140,
+    "food": 5540
+   },
+   "battalions": [
+    {
+     "type": 127,
+     "name": "155mm Guns",
+     "arm": "Arty",
+     "number": 14,
+     "morale": 53,
+     "experience": 64,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 545,
+     "morale": 60,
+     "experience": 63,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 521,
+     "morale": 59,
+     "experience": 68,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 2,
+   "number": 7,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 13,
+   "y": 12,
+   "stock": {
+    "ammunition": 780,
+    "fuel": 520,
+    "food": 780
+   },
+   "battalions": [
+    {
+     "type": 122,
+     "name": "Engineer Unit",
+     "arm": "Enginr",
+     "number": 52,
+     "morale": 48,
+     "experience": 66,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 2,
+   "number": 8,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 11,
+   "y": 13,
+   "stock": {
+    "ammunition": 31140,
+    "fuel": 30110,
+    "food": 31140
+   },
+   "battalions": [
+    {
+     "type": 117,
+     "name": "Supply Unit",
+     "arm": "Supply",
+     "number": 97,
+     "morale": 55,
+     "experience": 63,
+     "fatigue": 0
+    },
+    {
+     "type": 117,
+     "name": "Supply Unit",
+     "arm": "Supply",
+     "number": 90,
+     "morale": 51,
+     "experience": 70,
+     "fatigue": 0
+    },
+    {
+     "type": 118,
+     "name": "Repair Unit",
+     "arm": "Repair",
+     "number": 52,
+     "morale": 57,
+     "experience": 59,
+     "fatigue": 0
+    },
+    {
+     "type": 118,
+     "name": "Repair Unit",
+     "arm": "Repair",
+     "number": 51,
+     "morale": 59,
+     "experience": 55,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 3,
+   "number": 1,
+   "headquarters": true,
+   "arrives_later": false,
+   "x": 29,
+   "y": 24,
+   "stock": {
+    "ammunition": 8325,
+    "fuel": 1150,
+    "food": 7805
+   },
+   "battalions": [
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 536,
+     "morale": 66,
+     "experience": 58,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 554,
+     "morale": 58,
+     "experience": 62,
+     "fatigue": 0
+    },
+    {
+     "type": 120,
+     "name": "Mechanized",
+     "arm": "Mech",
+     "number": 63,
+     "morale": 62,
+     "experience": 61,
+     "fatigue": 0
+    },
+    {
+     "type": 126,
+     "name": "75mm Guns",
+     "arm": "Arty",
+     "number": 52,
+     "morale": 64,
+     "experience": 54,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 3,
+   "number": 2,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 30,
+   "y": 20,
+   "stock": {
+    "ammunition": 8365,
+    "fuel": 1190,
+    "food": 7835
+   },
+   "battalions": [
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 551,
+     "morale": 70,
+     "experience": 55,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 527,
+     "morale": 59,
+     "experience": 60,
+     "fatigue": 0
+    },
+    {
+     "type": 120,
+     "name": "Mechanized",
+     "arm": "Mech",
+     "number": 66,
+     "morale": 58,
+     "experience": 66,
+     "fatigue": 0
+    },
+    {
+     "type": 126,
+     "name": "75mm Guns",
+     "arm": "Arty",
+     "number": 53,
+     "morale": 63,
+     "experience": 59,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 3,
+   "number": 5,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 30,
+   "y": 21,
+   "stock": {
+    "ammunition": 5000,
+    "fuel": 100,
+    "food": 5000
+   },
+   "battalions": [
+    {
+     "type": 127,
+     "name": "155mm Guns",
+     "arm": "Arty",
+     "number": 16,
+     "morale": 49,
+     "experience": 63,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 534,
+     "morale": 53,
+     "experience": 52,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 514,
+     "morale": 50,
+     "experience": 71,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 3,
+   "number": 6,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 28,
+   "y": 22,
+   "stock": {
+    "ammunition": 5750,
+    "fuel": 150,
+    "food": 5600
+   },
+   "battalions": [
+    {
+     "type": 127,
+     "name": "155mm Guns",
+     "arm": "Arty",
+     "number": 15,
+     "morale": 59,
+     "experience": 58,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 558,
+     "morale": 63,
+     "experience": 72,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 517,
+     "morale": 60,
+     "experience": 63,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 3,
+   "number": 7,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 28,
+   "y": 21,
+   "stock": {
+    "ammunition": 780,
+    "fuel": 520,
+    "food": 780
+   },
+   "battalions": [
+    {
+     "type": 122,
+     "name": "Engineer Unit",
+     "arm": "Enginr",
+     "number": 52,
+     "morale": 70,
+     "experience": 72,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 3,
+   "number": 8,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 26,
+   "y": 22,
+   "stock": {
+    "ammunition": 32070,
+    "fuel": 30980,
+    "food": 32070
+   },
+   "battalions": [
+    {
+     "type": 117,
+     "name": "Supply Unit",
+     "arm": "Supply",
+     "number": 99,
+     "morale": 49,
+     "experience": 68,
+     "fatigue": 0
+    },
+    {
+     "type": 117,
+     "name": "Supply Unit",
+     "arm": "Supply",
+     "number": 93,
+     "morale": 53,
+     "experience": 69,
+     "fatigue": 0
+    },
+    {
+     "type": 118,
+     "name": "Repair Unit",
+     "arm": "Repair",
+     "number": 56,
+     "morale": 52,
+     "experience": 53,
+     "fatigue": 0
+    },
+    {
+     "type": 118,
+     "name": "Repair Unit",
+     "arm": "Repair",
+     "number": 53,
+     "morale": 60,
+     "experience": 71,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 4,
+   "number": 1,
+   "headquarters": true,
+   "arrives_later": false,
+   "x": 10,
+   "y": 33,
+   "stock": {
+    "ammunition": 5975,
+    "fuel": 3280,
+    "food": 3585
+   },
+   "battalions": [
+    {
+     "type": 125,
+     "name": "Char B",
+     "arm": "Tanks",
+     "number": 53,
+     "morale": 68,
+     "experience": 77,
+     "fatigue": 0
+    },
+    {
+     "type": 124,
+     "name": "Somua S35",
+     "arm": "Tanks",
+     "number": 57,
+     "morale": 59,
+     "experience": 63,
+     "fatigue": 0
+    },
+    {
+     "type": 121,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 68,
+     "morale": 62,
+     "experience": 59,
+     "fatigue": 0
+    },
+    {
+     "type": 121,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 61,
+     "morale": 63,
+     "experience": 62,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 4,
+   "number": 2,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 13,
+   "y": 30,
+   "stock": {
+    "ammunition": 5825,
+    "fuel": 2855,
+    "food": 3495
+   },
+   "battalions": [
+    {
+     "type": 125,
+     "name": "Char B",
+     "arm": "Tanks",
+     "number": 51,
+     "morale": 63,
+     "experience": 59,
+     "fatigue": 0
+    },
+    {
+     "type": 123,
+     "name": "H35",
+     "arm": "Tanks",
+     "number": 56,
+     "morale": 64,
+     "experience": 72,
+     "fatigue": 0
+    },
+    {
+     "type": 121,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 62,
+     "morale": 64,
+     "experience": 63,
+     "fatigue": 0
+    },
+    {
+     "type": 121,
+     "name": "APC HalfTrack",
+     "arm": "Armor",
+     "number": 64,
+     "morale": 58,
+     "experience": 64,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 4,
+   "number": 5,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 13,
+   "y": 33,
+   "stock": {
+    "ammunition": 5000,
+    "fuel": 100,
+    "food": 5000
+   },
+   "battalions": [
+    {
+     "type": 127,
+     "name": "155mm Guns",
+     "arm": "Arty",
+     "number": 17,
+     "morale": 49,
+     "experience": 62,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 547,
+     "morale": 53,
+     "experience": 58,
+     "fatigue": 0
+    },
+    {
+     "type": 119,
+     "name": "Infantry",
+     "arm": "Infnty",
+     "number": 526,
+     "morale": 52,
+     "experience": 64,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 4,
+   "number": 7,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 9,
+   "y": 29,
+   "stock": {
+    "ammunition": 825,
+    "fuel": 550,
+    "food": 825
+   },
+   "battalions": [
+    {
+     "type": 122,
+     "name": "Engineer Unit",
+     "arm": "Enginr",
+     "number": 55,
+     "morale": 53,
+     "experience": 69,
+     "fatigue": 0
+    }
+   ]
+  },
+  {
+   "side": "Allies",
+   "army": 4,
+   "number": 8,
+   "headquarters": false,
+   "arrives_later": false,
+   "x": 16,
+   "y": 36,
+   "stock": {
+    "ammunition": 31620,
+    "fuel": 30580,
+    "food": 31620
+   },
+   "battalions": [
+    {
+     "type": 117,
+     "name": "Supply Unit",
+     "arm": "Supply",
+     "number": 98,
+     "morale": 69,
+     "experience": 73,
+     "fatigue": 0
+    },
+    {
+     "type": 117,
+     "name": "Supply Unit",
+     "arm": "Supply",
+     "number": 92,
+     "morale": 53,
+     "experience": 71,
+     "fatigue": 0
+    },
+    {
+     "type": 118,
+     "name": "Repair Unit",
+     "arm": "Repair",
+     "number": 53,
+     "morale": 55,
+     "experience": 67,
+     "fatigue": 0
+    },
+    {
+     "type": 118,
+     "name": "Repair Unit",
+     "arm": "Repair",
+     "number": 51,
+     "morale": 57,
+     "experience": 72,
+     "fatigue": 0
+    }
+   ]
+  }
+ ],
+ "officers": [
+  {
+   "side": "Axis",
+   "name": "Rundstedt",
+   "b10": 0,
+   "b11": 0,
+   "b12": 1,
+   "leader": 77,
+   "charm": 74,
+   "bravery": 60,
+   "health": 58,
+   "b17": 58,
+   "inf": 60,
+   "arty": 63,
+   "tanks": 65,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 0,
+   "b1e": 0
+  },
+  {
+   "side": "Axis",
+   "name": "Manstein",
+   "b10": 0,
+   "b11": 0,
+   "b12": 1,
+   "leader": 79,
+   "charm": 75,
+   "bravery": 65,
+   "health": 65,
+   "b17": 65,
+   "inf": 61,
+   "arty": 65,
+   "tanks": 68,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 1,
+   "b1e": 0
+  },
+  {
+   "side": "Axis",
+   "name": "Kluge",
+   "b10": 0,
+   "b11": 0,
+   "b12": 1,
+   "leader": 73,
+   "charm": 67,
+   "bravery": 65,
+   "health": 61,
+   "b17": 61,
+   "inf": 49,
+   "arty": 45,
+   "tanks": 63,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 2,
+   "b1e": 0
+  },
+  {
+   "side": "Axis",
+   "name": "Reichenau",
+   "b10": 0,
+   "b11": 0,
+   "b12": 1,
+   "leader": 60,
+   "charm": 50,
+   "bravery": 59,
+   "health": 67,
+   "b17": 67,
+   "inf": 51,
+   "arty": 62,
+   "tanks": 50,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 3,
+   "b1e": 0
+  },
+  {
+   "side": "Axis",
+   "name": "List",
+   "b10": 0,
+   "b11": 0,
+   "b12": 1,
+   "leader": 60,
+   "charm": 55,
+   "bravery": 54,
+   "health": 51,
+   "b17": 51,
+   "inf": 58,
+   "arty": 44,
+   "tanks": 45,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 4,
+   "b1e": 0
+  },
+  {
+   "side": "Axis",
+   "name": "Busch",
+   "b10": 0,
+   "b11": 0,
+   "b12": 1,
+   "leader": 59,
+   "charm": 53,
+   "bravery": 50,
+   "health": 55,
+   "b17": 55,
+   "inf": 42,
+   "arty": 60,
+   "tanks": 40,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 5,
+   "b1e": 0
+  },
+  {
+   "side": "Axis",
+   "name": "Kuechler",
+   "b10": 0,
+   "b11": 0,
+   "b12": 1,
+   "leader": 61,
+   "charm": 51,
+   "bravery": 56,
+   "health": 56,
+   "b17": 56,
+   "inf": 55,
+   "arty": 40,
+   "tanks": 43,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 6,
+   "b1e": 0
+  },
+  {
+   "side": "Axis",
+   "name": "Kleist",
+   "b10": 0,
+   "b11": 0,
+   "b12": 1,
+   "leader": 74,
+   "charm": 68,
+   "bravery": 61,
+   "health": 63,
+   "b17": 63,
+   "inf": 48,
+   "arty": 49,
+   "tanks": 64,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 7,
+   "b1e": 0
+  },
+  {
+   "side": "Axis",
+   "name": "Haus",
+   "b10": 0,
+   "b11": 0,
+   "b12": 1,
+   "leader": 66,
+   "charm": 50,
+   "bravery": 58,
+   "health": 57,
+   "b17": 57,
+   "inf": 40,
+   "arty": 41,
+   "tanks": 59,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 8,
+   "b1e": 0
+  },
+  {
+   "side": "Axis",
+   "name": "Guderian",
+   "b10": 0,
+   "b11": 0,
+   "b12": 1,
+   "leader": 75,
+   "charm": 76,
+   "bravery": 72,
+   "health": 66,
+   "b17": 66,
+   "inf": 63,
+   "arty": 40,
+   "tanks": 79,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 9,
+   "b1e": 0
+  },
+  {
+   "side": "Allies",
+   "name": "Corap",
+   "b10": 0,
+   "b11": 0,
+   "b12": 16,
+   "leader": 51,
+   "charm": 45,
+   "bravery": 48,
+   "health": 47,
+   "b17": 47,
+   "inf": 44,
+   "arty": 48,
+   "tanks": 41,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 40,
+   "b1e": 0
+  },
+  {
+   "side": "Allies",
+   "name": "Bauxdey",
+   "b10": 0,
+   "b11": 0,
+   "b12": 16,
+   "leader": 48,
+   "charm": 52,
+   "bravery": 50,
+   "health": 50,
+   "b17": 50,
+   "inf": 46,
+   "arty": 42,
+   "tanks": 40,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 41,
+   "b1e": 0
+  },
+  {
+   "side": "Allies",
+   "name": "La Fontaine",
+   "b10": 0,
+   "b11": 0,
+   "b12": 16,
+   "leader": 43,
+   "charm": 42,
+   "bravery": 42,
+   "health": 40,
+   "b17": 40,
+   "inf": 47,
+   "arty": 44,
+   "tanks": 48,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 42,
+   "b1e": 0
+  },
+  {
+   "side": "Allies",
+   "name": "de Gaulle",
+   "b10": 0,
+   "b11": 0,
+   "b12": 16,
+   "leader": 50,
+   "charm": 63,
+   "bravery": 63,
+   "health": 65,
+   "b17": 65,
+   "inf": 50,
+   "arty": 49,
+   "tanks": 62,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 43,
+   "b1e": 0
+  },
+  {
+   "side": "Allies",
+   "name": "Bruno",
+   "b10": 0,
+   "b11": 0,
+   "b12": 16,
+   "leader": 41,
+   "charm": 41,
+   "bravery": 49,
+   "health": 45,
+   "b17": 45,
+   "inf": 49,
+   "arty": 41,
+   "tanks": 51,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 44,
+   "b1e": 0
+  },
+  {
+   "side": "Allies",
+   "name": "Brogado",
+   "b10": 0,
+   "b11": 0,
+   "b12": 16,
+   "leader": 30,
+   "charm": 30,
+   "bravery": 30,
+   "health": 49,
+   "b17": 49,
+   "inf": 30,
+   "arty": 30,
+   "tanks": 30,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 45,
+   "b1e": 0
+  },
+  {
+   "side": "Allies",
+   "name": "Tassigny",
+   "b10": 0,
+   "b11": 0,
+   "b12": 16,
+   "leader": 40,
+   "charm": 31,
+   "bravery": 57,
+   "health": 44,
+   "b17": 44,
+   "inf": 52,
+   "arty": 46,
+   "tanks": 34,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 46,
+   "b1e": 0
+  },
+  {
+   "side": "Allies",
+   "name": "Banaux",
+   "b10": 0,
+   "b11": 0,
+   "b12": 16,
+   "leader": 42,
+   "charm": 50,
+   "bravery": 55,
+   "health": 42,
+   "b17": 42,
+   "inf": 35,
+   "arty": 30,
+   "tanks": 39,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 47,
+   "b1e": 0
+  },
+  {
+   "side": "Allies",
+   "name": "Bunobichi",
+   "b10": 0,
+   "b11": 0,
+   "b12": 16,
+   "leader": 38,
+   "charm": 51,
+   "bravery": 52,
+   "health": 55,
+   "b17": 55,
+   "inf": 32,
+   "arty": 45,
+   "tanks": 33,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 48,
+   "b1e": 0
+  },
+  {
+   "side": "Allies",
+   "name": "Monet",
+   "b10": 0,
+   "b11": 0,
+   "b12": 16,
+   "leader": 39,
+   "charm": 40,
+   "bravery": 46,
+   "health": 45,
+   "b17": 45,
+   "inf": 43,
+   "arty": 31,
+   "tanks": 30,
+   "b1b": 0,
+   "b1c": 0,
+   "b1d": 49,
+   "b1e": 0
+  }
+ ],
+ "events": [
+  {
+   "year": 1940,
+   "month": 5,
+   "day": 10,
+   "record": "DS:7494",
+   "text_file_offset": 259059,
+   "function": null,
+   "effect": "message only"
+  },
+  {
+   "year": 1940,
+   "month": 5,
+   "day": 15,
+   "record": "DS:74A0",
+   "text_file_offset": 259120,
+   "function": "1e57:0004",
+   "effect": "nothing"
+  },
+  {
+   "year": 1940,
+   "month": 5,
+   "day": 17,
+   "record": "DS:74AC",
+   "text_file_offset": 259175,
+   "function": null,
+   "effect": "message only"
+  },
+  {
+   "year": 1940,
+   "month": 5,
+   "day": 21,
+   "record": "DS:74B8",
+   "text_file_offset": 259213,
+   "function": null,
+   "effect": "message only"
+  },
+  {
+   "year": 1940,
+   "month": 5,
+   "day": 22,
+   "record": "DS:74C4",
+   "text_file_offset": 263693,
+   "function": "1e57:0018",
+   "effect": "Axis may not ask for battalions and new regiments"
+  },
+  {
+   "year": 1940,
+   "month": 5,
+   "day": 24,
+   "record": "DS:74D0",
+   "text_file_offset": 259261,
+   "function": null,
+   "effect": "message only"
+  },
+  {
+   "year": 1940,
+   "month": 5,
+   "day": 27,
+   "record": "DS:74DC",
+   "text_file_offset": 259292,
+   "function": "1e57:009c",
+   "effect": "morale of every Allied battalion -30..49"
+  },
+  {
+   "year": 1940,
+   "month": 5,
+   "day": 28,
+   "record": "DS:74E8",
+   "text_file_offset": 259351,
+   "function": "1e57:0022",
+   "effect": "Axis may ask for battalions and new regiments"
+  },
+  {
+   "year": 1940,
+   "month": 6,
+   "day": 4,
+   "record": "DS:74F4",
+   "text_file_offset": 259393,
+   "function": null,
+   "effect": "message only"
+  },
+  {
+   "year": 1940,
+   "month": 6,
+   "day": 5,
+   "record": "DS:7500",
+   "text_file_offset": 259455,
+   "function": null,
+   "effect": "message only"
+  },
+  {
+   "year": 1940,
+   "month": 6,
+   "day": 10,
+   "record": "DS:750C",
+   "text_file_offset": 259515,
+   "function": null,
+   "effect": "message only"
+  },
+  {
+   "year": 1940,
+   "month": 6,
+   "day": 12,
+   "record": "DS:7518",
+   "text_file_offset": 259581,
+   "function": "1e57:009c",
+   "effect": "morale of every Allied battalion -30..49"
+  },
+  {
+   "year": 1940,
+   "month": 6,
+   "day": 14,
+   "record": "DS:7524",
+   "text_file_offset": 259657,
+   "function": "1e57:009c",
+   "effect": "morale of every Allied battalion -30..49"
+  },
+  {
+   "year": 1940,
+   "month": 6,
+   "day": 18,
+   "record": "DS:7530",
+   "text_file_offset": 259705,
+   "function": null,
+   "effect": "message only"
+  }
+ ],
+ "map": {
+  "size": [
+   40,
+   40
+  ],
+  "codes": {
+   "0": "Can't enter",
+   "1": "City",
+   "2": "Road",
+   "3": "Plains",
+   "4": "Desert",
+   "5": "River",
+   "6": "Swamp",
+   "7": "Wasteland",
+   "8": "Forest",
+   "9": "Hill",
+   "a": "Bridge"
+  },
+  "rows": [
+   "8777773787877877787787887558788878888887",
+   "7877787378878788898787772a17887778787787",
+   "7787777777887899999988727578778877888738",
+   "7788778787778888789977175583838378383783",
+   "7737877877787778787997725388983788878738",
+   "73878788888788888778935a5338987883878888",
+   "3877777878787877788773522388938888388338",
+   "7787878787877788787773533287987878899987",
+   "8778778878988778787335573238978783878873",
+   "7877878379977878783955732383838887777838",
+   "7778783799788779779953327738377878838783",
+   "7877737997877779999753323787783887788838",
+   "7777827778772222225553322378888389999787",
+   "322227278772313787a222233287877838887887",
+   "3133777277277377775355532378788787778788",
+   "3237787722877777775553523337878788888887",
+   "77277787779978778777735a5533787877787873",
+   "7872777787799977788773137555378788888378",
+   "7787277777879997777973539735537877778873",
+   "7777727877778799778997559973555183737778",
+   "879977277887778997779935399733a538388883",
+   "7997877277777777987879553399732533333555",
+   "9977777727877877877777533229932555555535",
+   "977777877277777777777553235a523339333393",
+   "377877777727222222222a123553513399333997",
+   "3777777777727777778775553577555993339937",
+   "3379877877277778777777755577775335a53337",
+   "3339777772778777779797875377775535355337",
+   "3339779772777797779797775378877555335557",
+   "3339779772787797879797875578879753993757",
+   "3339379772777977779797777577799753399757",
+   "3339379772779987799797875577997755579753",
+   "3339379772799777997797775779977777579353",
+   "3355533377122279977797755799777877579955",
+   "3553555333777723355535a57877799777555933",
+   "353377555333355a553555339777779997875399",
+   "5533377755553531233333779978777899775539",
+   "3333379997755577727787787997777779983533",
+   "3333399799977777872777777799777777975533",
+   "3333397777997787777221778779978777875333"
+  ],
+  "mines": {
+   "Axis": [],
+   "Allies": []
+  }
+ }
+}

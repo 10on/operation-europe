@@ -1,0 +1,3 @@
+{"campaign":1,"human":["Allies"],"seed":7,"steps":[
+{"hour":0,"orders":[{"do":"ask regiment","division":34,"arm":"infantry"}]}
+]}

@@ -1,0 +1,12 @@
+{"campaign":6,"human":["Allies"],"seed":8,"watched":true,"steps":[
+{"hour":0,"orders":[{"army":1,"free":true},{"army":1,"slot":0,"x":3,"y":10},{"army":1,"slot":1,"x":25,"y":21},{"army":2,"free":true},{"army":2,"slot":0,"x":25,"y":21},{"army":2,"slot":1,"x":3,"y":10},{"army":3,"free":true},{"army":3,"slot":0,"x":3,"y":10},{"army":3,"slot":1,"x":25,"y":21}],"wait":12},
+{"hour":12,"orders":[],"wait":12},
+{"hour":24,"orders":[],"wait":12},
+{"hour":36,"orders":[],"wait":12},
+{"hour":48,"orders":[],"wait":12},
+{"hour":60,"orders":[],"wait":12},
+{"hour":72,"orders":[],"wait":12},
+{"hour":84,"orders":[],"wait":12},
+{"hour":96,"orders":[],"wait":12},
+{"hour":108,"orders":[{"army":4,"free":true},{"army":4,"slot":0,"x":25,"y":21},{"army":4,"slot":1,"x":3,"y":10}],"wait":12}
+]}

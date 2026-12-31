@@ -1,0 +1,12 @@
+{
+  "name": "operation-europe-port",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "data": "node tools/convert.mjs",
+    "build": "node tools/build.mjs",
+    "start": "node tools/build.mjs && node tools/serve.mjs",
+    "test": "node tools/build.mjs && node --test tests/*.test.mjs"
+  }
+}

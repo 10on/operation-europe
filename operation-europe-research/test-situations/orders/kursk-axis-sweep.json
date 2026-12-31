@@ -1,0 +1,4 @@
+{"campaign":3,"human":["Axis"],"seed":1,"steps":[
+{"hour":0,"orders":[{"division":1,"kind":"go","x":7,"y":35}]},
+{"hour":3,"orders":[{"division":6,"kind":"sweep mines","x":7,"y":35}]}
+]}

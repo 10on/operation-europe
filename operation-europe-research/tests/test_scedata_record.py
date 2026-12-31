@@ -50,7 +50,7 @@ class GameFileTests(unittest.TestCase):
 
     def test_france_arrays_match_city_screen(self):
         france = sr.Scedata.parse(GAME.read_bytes()).records[1]
-        self.assertEqual(france.city(0), dict(name=b"San Michel", fuel=20000, ammo=20000, food=50000, endurance=(50, 50)))
+        self.assertEqual(france.city(0), dict(name=b"San Michel", ammo=20000, fuel=20000, food=50000, endurance=(50, 50)))
         self.assertEqual(france.city(2)["food"], 25000)
         self.assertEqual(sum(bool(c[0]) for c in france.array("cities")), 11)
         self.assertEqual(france.regiment(0x80), dict(next=0x81, type=119, strength=529))
